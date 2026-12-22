@@ -1,0 +1,10 @@
+<section id="rede" hidden><header><h1>Monitor de rede</h1><button data-liga="rede"></button></header>
+<div class="faixa erro" id="e-rede" role="alert" hidden><p></p></div><div id="r-tudo"></div></section>
+<script>
+async function resumoRede(){const r=await pede('/rede/resumo'),c=$('#r-tudo');if(!r.minutos){c.replaceChildren(el('div',{className:'cx'},el('p',{className:'dim',textContent:'Ainda não há dados. Comece a gravar e volte daqui a alguns minutos.'})));return}
+ const h=Math.floor(r.minutos/60),d=r.minutos<120?`${r.minutos} ${r.minutos==1?'minuto':'minutos'}`:`${h} horas`;
+ c.replaceChildren(el('div',{className:'cx'},el('p',{className:'sit',textContent:(r.total==0?'Nenhuma queda':r.total==1?'1 queda':r.total+' quedas')+` em ${d}`}),el('p',{className:'dim',textContent:`${r.de} a ${r.ate}`})));
+ if(r.quedas.length)c.append(el('h2',{textContent:r.total>r.quedas.length?`Últimas ${r.quedas.length} quedas`:'Quedas'}),el('ul',{className:'lista'},...r.quedas.map(q=>el('li',{},el('div',{},el('h3',{textContent:q.quando}),el('p',{textContent:q.texto}),el('p',{className:'dim',textContent:q.suspeita}))))));
+ c.append(el('h2',{textContent:'Respostas perdidas'}),el('div',{className:'cx tab'},el('table',{},el('tr',{},el('th',{textContent:'Destino'}),...['Perdidas','Testes','Parte perdida'].map(x=>el('th',{className:'r',textContent:x}))),...r.destinos.map(x=>el('tr',{},el('td',{textContent:x.nome}),el('td',{className:'r',textContent:nf(x.perdidas)}),el('td',{className:'r',textContent:nf(x.testes)}),el('td',{className:'r',textContent:x.perdidas?nf(100*x.perdidas/x.testes,2)+'%':'0%'}))))))}
+Telas.rede={cada:60,abre:resumoRede};
+</script>

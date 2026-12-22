@@ -1,0 +1,57 @@
+<section id="incidentes" hidden><header><h1>Incidentes</h1><button id="i-liga"></button></header>
+<div class="faixa erro" id="e-incidentes" role="alert" hidden><p></p></div>
+<div class="cx"><p class="sit" id="i-sit"></p><p class="dim" id="i-sub"></p>
+<div class="filtros" style="margin-top:16px"><label>O que fazer com os incidentes<select id="i-modo"><option value="registrar">Só anotar</option><option value="avisar">Anotar e avisar no chat</option><option value="punir">Anotar, avisar e expulsar</option></select></label></div></div>
+
+<h2>Resultado</h2>
+<div class="filtros" style="align-items:end"><label>Sessão<select id="i-ses"></select></label><button id="i-csv">Abrir em planilha</button><button id="i-pasta">Abrir pasta</button></div><p class="ap" style="margin-top:8px">Toda sessão é salva sozinha em dados\incidentes, na pasta do hub.</p>
+<div class="cx tab" id="i-pil" style="margin-top:16px"></div>
+<div id="i-lances"><h2>O que aconteceu</h2><div class="filtros"><label>Piloto<select id="i-filtro"></select></label></div><p class="ap" id="i-corte" style="margin-top:8px" hidden></p><div class="cx tab" id="i-lan" style="margin-top:16px"></div></div>
+
+<form id="i-aj"><h2>Ajustes</h2>
+<div class="gr" style="margin-top:0"><div class="cx"><h3>Pontos por incidente</h3><div class="camp" id="i-pontos"></div></div>
+<div class="cx"><h3>Avisos e expulsão</h3><div class="camp" id="i-degraus"></div><h3 style="margin-top:24px">Quando conta</h3><div class="camp" id="i-quando"></div></div></div>
+<details id="i-culpa"><summary>Como a culpa é decidida</summary><div class="cx"><p class="dim">O addon olha onde os dois carros estavam nos 2 segundos antes da batida. Sem um culpado claro, vale "Toque de disputa".</p><div class="camp" id="i-regras"></div></div></details>
+<div class="bts" style="margin:16px 0 0"><button class="p" id="i-salva" disabled>Salvar ajustes</button><button type="button" id="i-padrao">Voltar ao padrão</button></div></form>
+</section>
+<style>
+.camp{display:grid;gap:8px;margin-top:8px}.camp label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-height:44px}.camp .v{display:flex;align-items:center;gap:8px}.camp input[type=number]{font:inherit;color:var(--fg);background:var(--chip);border:1px solid var(--borda);border-radius:8px;min-height:44px;width:96px;padding:0 12px;text-align:right}.camp .v span{color:var(--dim);width:52px}.camp input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
+#incidentes td .ap{display:block}#incidentes td.pt{white-space:nowrap}
+</style>
+<script>
+let I=null,iSes=null,iMexeu=false,iEscolheu=false,iVista='';
+const iCampos={
+ pontos:[['pontos_contato','Contato entre carros'],['pontos_forte','Batida forte entre carros'],['pontos_muro','Batida no muro'],['pontos_saida','Saída de pista'],['pontos_disputa','Toque de disputa, para cada um']],
+ quando:[['conta_treino','Treino','x'],['conta_classificacao','Classificação','x'],['conta_corrida','Corrida','x'],['saida_so_com_vantagem','Saída de pista só quando o jogo viu vantagem','x'],['mergulho_so_prejuizo','Mergulho com toque médio só quando o outro sai, bate ou roda','x']],
+ regras:[['chegando','Bateu atrás: mais rápido em pelo menos','km/h'],['mergulho_distancia','Mergulhou: vinha de pelo menos','m',.5],['mergulho_velocidade','Mergulhou: mais rápido em pelo menos','km/h'],['freada_forte','Freou sem motivo: perdeu a cada segundo pelo menos','km/h'],['freada_antes','Freou sem motivo: antes do ponto normal em mais de','m',5],['mudanca_linha','Fechou: foi para o lado a pelo menos','km/h',.5],['velocidade_parado','Carro parado na pista, ninguém paga: abaixo de','km/h'],['volta_pista_s','Voltou para a pista em cima de outro: até','s',.5],['consequencia_s','Quem foi batido não paga muro nem saída por','s',.5],['empurrado_s','Quem foi batido não vira culpado por','s',.5],['intervalo_s','No mesmo lance vale só o mais caro, por','s',.5],['forca_contato','Força para contar contato, de 0 a 1000',''],['forca_forte','Força para ser batida forte, de 0 a 1000',''],['forca_muro','Força para contar muro, de 0 a 1000','']]};
+const iDeg=['Primeiro aviso no chat','Último aviso no chat','Expulsão'];
+function iCampo(id,nome,un,passo){const x=un=='x',i=el('input',x?{type:'checkbox'}:{type:'number',min:0,step:passo||1,required:true});i.dataset.a=id;return el('label',{},nome,el('span',{className:'v'},i,...(x?[]:[el('span',{textContent:un??'pontos'})])))}
+for(const g in iCampos)$('#i-'+g).append(...iCampos[g].map(c=>iCampo(...c)));
+$('#i-degraus').append(...iDeg.map((n,k)=>iCampo('degrau'+k,n)));
+function iPoe(v){A('#i-aj [data-a]').forEach(i=>{const x=v[i.dataset.a];if(i.type=='checkbox')i.checked=x==1;else i.value=x})}
+const iLe=()=>Object.fromEntries(A('#i-aj [data-a]').map(i=>[i.dataset.a,i.type=='checkbox'?+i.checked:+i.value]));
+const iMuda=()=>{iMexeu=JSON.stringify(iLe())!=JSON.stringify(Object.fromEntries(A('#i-aj [data-a]').map(i=>[i.dataset.a,+I.ajustes[i.dataset.a]])));$('#i-salva').disabled=!iMexeu};
+$('#i-aj').oninput=iMuda;$('#i-padrao').onclick=()=>{iPoe(I.padrao);iMuda();if(iMexeu)aviso('Valores padrão nos campos. Falta salvar.')};
+$('#i-aj').onsubmit=e=>{e.preventDefault();const b=$('#i-salva');faz(b,'Salvando…',async()=>{const v=iLe();if(!(v.degrau0<v.degrau1&&v.degrau1<v.degrau2))throw Error('Os avisos precisam vir antes da expulsão: aumente os pontos em ordem.');await pede('/incidentes/ajustes',v);iMexeu=false;await iAbre();aviso(E.servidor.estado=='on'&&I.ativo?'Ajustes salvos. O servidor já está usando.':'Ajustes salvos.')}).then(iMuda)};
+$('#i-modo').onchange=e=>pede('/incidentes/ajustes',{modo:e.target.value}).then(()=>{I.ajustes.modo=e.target.value;iPinta();aviso('Modo trocado.')},x=>aviso(x.message));
+$('#i-liga').onclick=()=>faz($('#i-liga'),'',async()=>{await pede('/incidentes/ativar',{on:!I.ativo});await iAbre()});
+$('#i-csv').onclick=()=>faz($('#i-csv'),'Abrindo…',()=>pede('/incidentes/planilha',{id:$('#i-ses').value}));$('#i-pasta').onclick=()=>faz($('#i-pasta'),'',()=>pede('/incidentes/pasta',{}));
+
+function iPinta(){const on=E.servidor.estado=='on',a=I.ativo,uso=I.carregado&&on;
+ tx($('#i-liga'),a?'Desativar no servidor':'Ativar no servidor',a?'':'p');
+ tx($('#i-sit'),!a?'Incidentes desativado':uso?'Contando incidentes':'Incidentes ativado','sit'+(a&&uso?' on':''));
+ tx($('#i-sub'),a&&on&&!uso?'Começa a contar quando você parar e iniciar o servidor.':!a&&uso?'Continua contando até você parar o servidor.':!a?'O servidor não conta incidentes.':on?'':'Começa a contar quando você iniciar o servidor.');
+ if(document.activeElement!=$('#i-modo'))$('#i-modo').value=I.ajustes.modo}
+const iFrase={atras:'Bateu atrás de {o}',mergulho:'Mergulhou em {o}',fechou:'Fechou {o}',volta:'Voltou para a pista em cima de {o}',tirou:'Tirou {o} da pista com um toque',rodou:'Fez {o} rodar',mergulho_limpo:'Mergulhou e encostou em {o}, que seguiu normal',freou:'Freou sem motivo na frente de {o}',acidente_frente:'Batida com {o}: o da frente freou por um acidente ou carro lento',perdeu:'Batida com {o}: o da frente rodou sozinho',disputa:'Toque de disputa com {o}',empurrado:'Foi empurrado para cima de {o}',parado:'Batida com {o}: carro parado na pista',sentidos:'Batida com {o}: carros em sentidos diferentes',sem_dados:'Batida com {o}: sem a posição dos carros',muro:'Bateu no muro',saida:'Saiu da pista',consequencia:'Muro ou saída depois de ser batido',aviso:'Recebeu aviso',expulso:'Foi expulso'};
+async function iSessao(){const id=$('#i-ses').value;iSes=id?await pede('/incidentes/sessao?id='+encodeURIComponent(id)):null;const V=JSON.stringify([id,iSes]);if(V==iVista)return;iVista=V;const P=$('#i-pil');P.replaceChildren();$('#i-lances').hidden=!iSes;$('#i-csv').disabled=!iSes;
+ if(!iSes){P.append(el('p',{className:'dim',textContent:'Nenhuma sessão salva ainda.'}));return}
+ const N=['Causou','Foi atingido','Muro','Saídas'];
+ P.append(el('table',{},el('tr',{},el('th',{textContent:'Piloto'}),...N.map(n=>el('th',{className:'r',textContent:n})),el('th',{className:'r',textContent:'Pontos'})),...iSes.pilotos.map(p=>el('tr',{},el('td',{},p.nome,...(p.expulso?[el('span',{className:'ap ruim',textContent:'Expulso'})]:[])),...[p.causou,p.sofreu,p.muro,p.saidas].map(v=>el('td',{className:'r'+(v?'':' dim'),textContent:v})),el('td',{className:'r',textContent:p.pontos})))));
+ const f=$('#i-filtro'),v=f.value;f.replaceChildren(el('option',{value:'',textContent:'Todos'}),...iSes.pilotos.map(p=>el('option',{value:p.nome,textContent:p.nome})));f.value=v;if(f.selectedIndex<0)f.value='';const c=iSes.quantos>iSes.lances.length;$('#i-corte').hidden=!c;tx($('#i-corte'),c?`Aqui aparecem os ${iSes.lances.length} mais recentes de ${nf(iSes.quantos)}. A planilha tem todos.`:'');iLances()}
+function iLances(){const n=$('#i-filtro').value,L=iSes.lances.filter(l=>!n||l.p==n||l.o==n);
+ $('#i-lan').replaceChildren(L.length?el('table',{},el('tr',{},el('th',{textContent:'Hora'}),el('th',{textContent:'Piloto'}),el('th',{textContent:'O que aconteceu'}),el('th',{className:'r',textContent:'Pontos'})),...L.map(l=>el('tr',{},el('td',{className:'dim',textContent:l.hora}),el('td',{textContent:l.p}),el('td',{},(iFrase[l.motivo]||l.motivo).replace('{o}',l.o||'outro carro'),...(l.detalhe?[el('span',{className:'ap',textContent:l.detalhe})]:[])),el('td',{className:'r pt'+(l.pontos?'':' dim'),textContent:l.pontos?'+'+l.pontos:l.motivo=='aviso'||l.motivo=='expulso'?'':'0'})))):el('p',{className:'dim',textContent:n?'Nada com este piloto.':'Nenhum incidente nesta sessão.'}))}
+$('#i-ses').onchange=()=>{iEscolheu=true;iSessao().catch(e=>aviso(e.message))};$('#i-filtro').onchange=iLances;
+// Enquanto ninguém escolhe outra, mostra a sessão mais nova. A lista só é refeita quando muda, para não fechar se estiver aberta.
+async function iAbre(){const antes=I&&JSON.stringify(I.sessoes);I=await pede('/incidentes/tela');iPinta();if(!iMexeu&&!$('#i-aj').contains(document.activeElement))iPoe(I.ajustes);const s=$('#i-ses'),v=s.value;if(JSON.stringify(I.sessoes)!=antes){s.replaceChildren(...I.sessoes.map(x=>el('option',{value:x.id,textContent:x.nome})));if(iEscolheu)s.value=v;if(!iEscolheu||s.selectedIndex<0)s.selectedIndex=I.sessoes.length>1?1:I.sessoes.length-1}s.parentNode.hidden=!I.sessoes.length;await iSessao()}
+Telas.incidentes={cada:5,abre:iAbre};
+</script>

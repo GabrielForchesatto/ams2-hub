@@ -1,0 +1,11 @@
+// Addon version. Used only as informational value.
+version : [ 1, 0 ]
+
+// Addon description.
+description : "Expulsa pilotos a pedido do programa de voz (AMS2VozExpulsar)"
+
+// Required API version - major and minor number.
+apiVersion : [ 3, 0 ]
+
+// Lua files to load.
+files : [ "voz_expulsar.lua" ]

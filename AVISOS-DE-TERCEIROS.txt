@@ -1,0 +1,22 @@
+Third-party components / Componentes de terceiros
+
+These files come with the ready-to-run downloads and are not part of this repository.
+Estes arquivos acompanham os downloads prontos e não fazem parte deste repositório.
+
+libvosk.dll
+  Vosk speech recognition toolkit 0.3.45, Alpha Cephei Inc.
+  Apache License 2.0, https://github.com/alphacep/vosk-api
+
+modelo\ (vosk-model-small-pt-0.3)
+  Portuguese speech model, Alpha Cephei Inc.
+  Apache License 2.0, https://alphacephei.com/vosk/models
+
+libgcc_s_seh-1.dll, libstdc++-6.dll
+  GCC runtime libraries, Free Software Foundation
+  GPL v3 with the GCC Runtime Library Exception, https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
+
+libwinpthread-1.dll
+  winpthreads, mingw-w64 project
+  MIT and BSD licences, https://www.mingw-w64.org
+
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0

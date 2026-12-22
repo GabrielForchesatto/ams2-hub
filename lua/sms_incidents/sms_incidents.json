@@ -1,0 +1,11 @@
+// Addon version. Used only as informational value.
+version : [ 2, 2 ]
+
+// Addon description. Used only as informational value.
+description : "Conta incidentes e cobra so de quem causou, pela trajetoria dos carros"
+
+// Required API version - major and minor number.
+apiVersion : [ 3, 0 ]
+
+// Lua files to load.
+files : [ "sms_incidents.lua" ]

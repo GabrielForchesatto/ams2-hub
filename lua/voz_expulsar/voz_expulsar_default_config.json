@@ -1,0 +1,14 @@
+// Config version
+version : 1
+
+// Default configuration
+config : {
+    // Mensagem no chat para todos antes da expulsao. {nome} = piloto expulso.
+    mensagem : "[Direcao de prova] {nome} foi expulso do servidor.",
+
+    // Espera entre a mensagem e a expulsao (ms), para o chat chegar antes.
+    atraso_ms : 1500,
+
+    // Nomes que nunca podem ser expulsos (parte do nome no jogo). O host pode ser expulso.
+    protegidos : [ ]
+}

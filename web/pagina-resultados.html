@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+%MARCA%
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>%TITULO%</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111317'/%3E%3Cpath d='M10 7h12v6a6 6 0 0 1-12 0zM16 19v5M11 25h10' fill='none' stroke='%231ca6ff' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#111317;--card:#1b1f26;--chip:#262c35;--line:#39414d;--borda:#6b7684;--fg:#e8ebef;--dim:#a7b0bb;--acc:#1ca6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}p,h1,h2{margin:0}[hidden]{display:none!important}
+main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}h1,h2{font-family:Bahnschrift,"Segoe UI",system-ui,sans-serif;font-weight:600}h1{font-size:32px;line-height:40px;margin-bottom:24px;overflow-wrap:anywhere}h2{font-size:20px;line-height:28px;margin:32px 0 8px}
+.dim{color:var(--dim)}.ap{color:var(--dim);font-size:14px}button,select{font:inherit;color:var(--fg);background:var(--chip);border:1px solid var(--borda);border-radius:8px;min-height:44px;padding:0 16px}select{max-width:100%}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.vistas{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;gap:4px;margin-bottom:16px}.vistas button{border-color:transparent;background:none;color:var(--dim)}.vistas button[aria-selected=true]{background:var(--chip);color:var(--fg);font-weight:600}
+.filtros{display:flex;gap:16px;flex-wrap:wrap}.filtros label{display:grid;gap:4px;color:var(--dim);max-width:100%;min-width:0}#res-corpo>.filtros+*,#res-corpo>.ap+*{margin-top:16px}#res-corpo>.filtros+.ap{margin-top:8px}
+.cx{background:var(--card);border-radius:8px;padding:24px}.cx.tab{padding:8px 24px;overflow-x:auto}table{width:100%;border-collapse:collapse}th{font-weight:400;color:var(--dim);font-size:14px;text-align:left}th,td{padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td.r,th.r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}td.r+td.r,th.r+th.r{padding-left:16px}td.r+td:not(.r),th.r+th:not(.r){padding-left:24px}td.pos,th.pos{width:56px}td.pos{color:var(--dim);font-variant-numeric:tabular-nums}td.pt{font-weight:600}td .ap{display:block}
+.lk{background:none;border:0;padding:0;min-height:24px;text-align:left;color:inherit;text-decoration:underline;text-decoration-color:var(--borda);text-underline-offset:4px}.lk:hover{text-decoration-color:currentColor}
+@media(max-width:640px){main{padding:24px 16px 48px}.vistas{display:flex}.vistas button{flex:auto;padding:0 6px}.filtros label,.filtros select{width:100%}.cx.tab{padding:8px 16px}th,td{white-space:nowrap}h1{font-size:26px;line-height:32px;margin-bottom:16px}}
+</style></head><body><main><h1>%TITULO%</h1><div id="raiz"></div><noscript><p>Esta página precisa de JavaScript para mostrar os resultados.</p></noscript></main>
+<script src="dados.js?v=%VERSAO%"></script>
+<script>
+/*resultados.js*/
+if(window.DADOS)Resultados(document.getElementById('raiz')).dados(window.DADOS);else document.getElementById('raiz').textContent='Falta o arquivo dados.js ao lado desta página.';
+</script></body></html>

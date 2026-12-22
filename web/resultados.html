@@ -1,0 +1,48 @@
+<section id="resultados" hidden><header><h1>Resultados</h1><button id="r-csv">Abrir em planilha</button></header>
+<div class="faixa erro" id="e-resultados" role="alert" hidden><p></p></div>
+<div class="faixa" id="r-aviso" hidden><p></p><button id="r-ativa">Ativar no servidor</button></div>
+<div id="r-raiz"></div>
+<form id="r-aj" role="tabpanel" aria-labelledby="res-ajustes" hidden><h2 style="margin-top:16px">Quem pode ver</h2><div class="cx" style="padding:8px 24px" id="r-ver"></div>
+<h2>Pontos</h2><div class="cx"><h3>Por posição na corrida</h3><div class="pts" id="r-pontos"></div><h3 style="margin-top:24px">Pontos extras</h3><div class="pts dois"><label>Pole<input type="number" id="r-pole" min="0" max="999" required></label><label>Volta mais rápida<input type="number" id="r-volta" min="0" max="999" required></label></div></div>
+<div class="bts" style="margin:16px 0 0"><button class="p" id="r-salva" disabled>Salvar ajustes</button><button type="button" id="r-padrao">Voltar pontos ao padrão</button></div>
+<h2>Gravação no servidor</h2><div class="cx lin"><div><h3 id="r-grava"></h3><p class="dim">O Hub guarda todas as corridas em dados\resultados. No servidor ficam as 20 últimas sessões, porque ele para um instante cada vez que regrava esse arquivo.</p></div><button type="button" id="r-liga"></button></div></form>
+</section>
+<style>
+.vistas{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;gap:4px;margin:0 0 16px}.faixa+#r-raiz .vistas{margin-top:16px}.vistas button{border-color:transparent;background:none;color:var(--dim)}.vistas button[aria-selected=true]{background:var(--chip);color:var(--fg);font-weight:600}
+#res-corpo>.filtros+*,#res-corpo>.ap+*{margin-top:16px}#res-corpo>.filtros+.ap{margin-top:8px}#res-corpo select{max-width:560px}#resultados td.pos,#resultados th.pos{width:56px;font-variant-numeric:tabular-nums}#resultados td.pos{color:var(--dim)}#resultados td.pt{font-weight:600}#resultados td .ap{display:block}#resultados td.r+td:not(.r),#resultados th.r+th:not(.r){padding-left:24px}
+.lk{background:none!important;border:0;padding:0;min-height:24px!important;text-align:left;white-space:normal;color:inherit;text-decoration:underline;text-decoration-color:var(--borda);text-underline-offset:4px}.lk:hover{text-decoration-color:currentColor}
+.cartao{display:grid;grid-template-columns:24px 1fr;gap:4px 12px;padding:16px 0;align-items:start}.cartao+.cartao{border-top:1px solid var(--line)}.cartao>input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}.cartao>:not(input,label){grid-column:2}.cartao .sub{display:flex;gap:8px;margin-top:8px;align-items:end;flex-wrap:wrap}.sub label{display:grid;gap:4px;color:var(--dim);flex:1;min-width:240px}.sub input{width:100%}
+.pts{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:12px}.pts label{display:grid;gap:4px;color:var(--dim);font-size:14px}.pts input{font:inherit;font-size:16px;color:var(--fg);background:var(--chip);border:1px solid var(--borda);border-radius:8px;min-height:44px;width:100%;min-width:0;padding:0 8px;text-align:right;appearance:textfield}.pts input::-webkit-inner-spin-button{appearance:none}.pts.dois{grid-template-columns:repeat(2,minmax(0,160px))}
+@media(max-width:1100px){.pts{grid-template-columns:repeat(5,1fr)}}
+</style>
+<script>
+/*resultados.js*/
+let R=null,rVersao='',rSalvo='';
+const rTela=Resultados($('#r-raiz'),{extra:[{id:'ajustes',nome:'Ajustes',painel:$('#r-aj')}],mudou:p=>$('#r-csv').hidden=!p});
+$('#r-csv').onclick=()=>faz($('#r-csv'),'Abrindo…',()=>pede('/resultados/planilha',rTela.tabela()));
+const rOps=[['pc','Só neste PC (padrão)','Os resultados aparecem só aqui, no Hub.'],['rede','Aparelhos da minha rede','Celular e TV da casa abrem a página pelo navegador. Só dá para ver, sem mexer no servidor. Se o Windows perguntar, permita o acesso em redes privadas.'],['site','Site na internet','A cada corrida, o Hub grava a pasta de um site pronto: uma página e um arquivo de dados, sem SteamID. Envie essa pasta para o serviço de hospedagem que preferir.']];
+const rTitulo=el('div',{className:'sub'},el('label',{},'Título da página',el('input',{type:'text',id:'r-titulo',maxLength:80,required:true})));
+const rRede=el('div',{className:'sub'},el('label',{},'Endereço',el('input',{type:'text',id:'r-end',readOnly:true})),el('button',{type:'button',id:'r-copia',textContent:'Copiar endereço'}));
+const rSite=el('div',{className:'sub'},el('label',{},'Pasta do site',el('input',{type:'text',id:'r-pasta',spellcheck:false,autocomplete:'off'})),el('button',{type:'button',id:'r-escolhe',textContent:'Escolher pasta'}),el('button',{type:'button',id:'r-abre',textContent:'Abrir pasta'}));
+const rFeito=el('p',{className:'ap',id:'r-feito'});
+for(const [v,n,d] of rOps){const i=el('input',{type:'radio',name:'r-ver',value:v,id:'r-'+v});$('#r-ver').append(el('div',{className:'cartao'},i,el('label',{htmlFor:'r-'+v},el('h3',{textContent:n})),el('p',{className:'dim',textContent:d})))}
+const rVer=()=>$('[name=r-ver]:checked')?.value||'pc';
+function rCampos(){const v=rVer(),c=$('#r-'+v).parentElement;for(const x of [rTitulo,rRede,rSite,rFeito])x.remove();if(v=='site')c.append(rSite,rFeito);if(v=='rede'&&R.ajustes.ver=='rede')c.append(rRede);if(v!='pc')c.append(rTitulo);
+ $('#r-pasta')&&($('#r-pasta').required=v=='site');tx(rFeito,R.gravado&&R.ajustes.ver=='site'?`Gravado em ${R.gravado}.`:'')}
+const rLe=()=>({ver:rVer(),titulo:rTitulo.querySelector('input').value.trim(),pasta_site:rSite.querySelector('input').value.trim(),pontos:A('#r-pontos input').map(i=>+i.value),pole:+$('#r-pole').value,volta:+$('#r-volta').value});
+const rPontos=(a)=>{$('#r-pontos').replaceChildren(...Array.from({length:Math.max(10,a.pontos.length)},(_,i)=>el('label',{},`${i+1}º`,el('input',{type:'number',min:0,max:999,required:true,value:a.pontos[i]||0}))));$('#r-pole').value=a.pole;$('#r-volta').value=a.volta};
+function rPoe(){const a=R.ajustes;$('#r-'+a.ver).checked=true;rTitulo.querySelector('input').value=a.titulo;rSite.querySelector('input').value=a.pasta_site;rRede.querySelector('input').value=R.endereco;rPontos(a);rCampos();rSalvo=JSON.stringify(rLe());$('#r-salva').disabled=true}
+const rMexeu=()=>JSON.stringify(rLe())!=rSalvo,rMuda=()=>$('#r-salva').disabled=!rMexeu();
+$('#r-aj').oninput=e=>{if(e.target.name=='r-ver')rCampos();rMuda()};
+$('#r-padrao').onclick=()=>{rPontos(R.padrao);rMuda();if(rMexeu())aviso('Pontos padrão nos campos. Falta salvar.')};
+$('#r-aj').onsubmit=e=>{e.preventDefault();faz($('#r-salva'),'Salvando…',async()=>{const v=rLe();await pede('/resultados/ajustes',v);rSalvo=JSON.stringify(v);await rAbre();aviso(v.ver=='site'?'Ajustes salvos. O site está na pasta escolhida.':'Ajustes salvos.')}).then(rMuda)};
+rRede.querySelector('button').onclick=async()=>{const i=rRede.querySelector('input');try{await navigator.clipboard.writeText(i.value);aviso('Endereço copiado.')}catch(e){i.select();aviso('Aperte Ctrl+C para copiar.')}};
+rSite.querySelector('#r-escolhe').onclick=e=>faz(e.target,'',async()=>{const p=(await pede('/resultados/escolher',{pasta:rSite.querySelector('input').value})).pasta;if(p){rSite.querySelector('input').value=p;rMuda()}});
+rSite.querySelector('#r-abre').onclick=e=>faz(e.target,'',()=>pede('/resultados/pasta',{}));
+const rAtiva=(b,on)=>faz(b,on?'Ativando…':'Desativando…',async()=>{await pede('/resultados/ativar',{on});await rAbre();aviso(on?(R.reiniciar?'Ativado. Começa a gravar quando você parar e iniciar o servidor.':'Ativado. As próximas corridas entram aqui.'):'Desativado. As corridas guardadas continuam aqui.')}).then(rGrava);
+$('#r-ativa').onclick=()=>rAtiva($('#r-ativa'),true);$('#r-liga').onclick=()=>rAtiva($('#r-liga'),!R.ativo);
+function rGrava(){const a=R.ativo;$('#r-aviso').hidden=a&&!R.reiniciar;$('#r-ativa').hidden=a;tx($('#r-aviso p'),a?'A gravação começa quando você parar e iniciar o servidor.':'O servidor não está gravando resultados. As próximas corridas não vão aparecer aqui.');
+ tx($('#r-grava'),a?'O servidor grava os resultados':'O servidor não grava os resultados');const b=$('#r-liga');if(!b.disabled)tx(b,a?'Desativar no servidor':'Ativar no servidor')}
+async function rAbre(){const primeira=!R,novo=await pede('/resultados/tela');R=novo;rGrava();if(primeira||!rMexeu())rPoe();else rCampos();if(R.versao!=rVersao){const d=await pede('/resultados/dados');rVersao=R.versao;rTela.dados(d)}}
+Telas.resultados={cada:15,abre:rAbre};
+</script>

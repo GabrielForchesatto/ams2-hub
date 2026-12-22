@@ -1,0 +1,3 @@
+// Os ajustes deste addon ficam em lua_output/sms_incidents/ajustes.txt e podem ser mudados com o servidor ligado.
+version : 1
+config : { }

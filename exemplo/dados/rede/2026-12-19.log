@@ -1,0 +1,205 @@
+2026-12-19 19:00:00  INICIO  alvos: modem=192.0.2.1 provedor=198.51.100.1 cloudflare=1.1.1.1 google=8.8.8.8  warp: desligado
+2026-12-19 19:00:00  MINUTO  modem perdas 0/60 media 2 max 5 | provedor perdas 0/60 media 10 max 22 | cloudflare perdas 0/60 media 26 max 33 | google perdas 0/60 media 26 max 36
+2026-12-19 19:01:00  MINUTO  modem perdas 0/60 media 2 max 26 | provedor perdas 0/60 media 11 max 14 | cloudflare perdas 0/60 media 26 max 46 | google perdas 0/60 media 28 max 48
+2026-12-19 19:02:00  MINUTO  modem perdas 0/60 media 3 max 12 | provedor perdas 0/60 media 10 max 30 | cloudflare perdas 0/60 media 24 max 32 | google perdas 0/60 media 28 max 49
+2026-12-19 19:03:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 9 max 27 | cloudflare perdas 0/60 media 25 max 45 | google perdas 0/60 media 28 max 34
+2026-12-19 19:04:00  MINUTO  modem perdas 0/60 media 1 max 12 | provedor perdas 0/60 media 9 max 19 | cloudflare perdas 0/60 media 26 max 39 | google perdas 0/60 media 28 max 35
+2026-12-19 19:05:00  MINUTO  modem perdas 0/60 media 3 max 17 | provedor perdas 0/60 media 9 max 26 | cloudflare perdas 0/60 media 25 max 33 | google perdas 0/60 media 26 max 46
+2026-12-19 19:06:00  MINUTO  modem perdas 0/60 media 2 max 22 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 26 max 41 | google perdas 0/60 media 27 max 45
+2026-12-19 19:07:00  MINUTO  modem perdas 0/60 media 1 max 16 | provedor perdas 0/60 media 10 max 32 | cloudflare perdas 0/60 media 26 max 46 | google perdas 0/60 media 27 max 35
+2026-12-19 19:08:00  MINUTO  modem perdas 0/60 media 1 max 23 | provedor perdas 0/60 media 11 max 20 | cloudflare perdas 0/60 media 26 max 36 | google perdas 0/60 media 27 max 33
+2026-12-19 19:09:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 10 max 32 | cloudflare perdas 0/60 media 26 max 43 | google perdas 0/60 media 28 max 49
+2026-12-19 19:10:00  MINUTO  modem perdas 0/60 media 1 max 24 | provedor perdas 0/60 media 10 max 16 | cloudflare perdas 0/60 media 25 max 41 | google perdas 0/60 media 28 max 45
+2026-12-19 19:11:00  MINUTO  modem perdas 0/60 media 1 max 23 | provedor perdas 0/60 media 9 max 17 | cloudflare perdas 0/60 media 26 max 40 | google perdas 0/60 media 27 max 40
+2026-12-19 19:12:00  MINUTO  modem perdas 0/60 media 1 max 6 | provedor perdas 0/60 media 9 max 13 | cloudflare perdas 0/60 media 26 max 45 | google perdas 0/60 media 27 max 44
+2026-12-19 19:13:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 10 max 19 | cloudflare perdas 0/60 media 24 max 38 | google perdas 0/60 media 26 max 40
+2026-12-19 19:14:00  MINUTO  modem perdas 0/60 media 3 max 19 | provedor perdas 0/60 media 11 max 13 | cloudflare perdas 0/60 media 26 max 45 | google perdas 0/60 media 27 max 29
+2026-12-19 19:15:00  MINUTO  modem perdas 0/60 media 2 max 16 | provedor perdas 0/60 media 9 max 13 | cloudflare perdas 0/60 media 25 max 28 | google perdas 0/60 media 28 max 42
+2026-12-19 19:16:00  MINUTO  modem perdas 0/60 media 2 max 5 | provedor perdas 0/60 media 10 max 14 | cloudflare perdas 0/60 media 25 max 31 | google perdas 0/60 media 26 max 40
+2026-12-19 19:17:00  MINUTO  modem perdas 0/60 media 3 max 15 | provedor perdas 0/60 media 10 max 16 | cloudflare perdas 0/60 media 26 max 40 | google perdas 1/60 media 26 max 51
+2026-12-19 19:18:00  MINUTO  modem perdas 0/60 media 2 max 17 | provedor perdas 0/60 media 10 max 17 | cloudflare perdas 0/60 media 25 max 29 | google perdas 0/60 media 26 max 42
+2026-12-19 19:19:00  MINUTO  modem perdas 0/60 media 2 max 8 | provedor perdas 0/60 media 9 max 29 | cloudflare perdas 1/60 media 25 max 44 | google perdas 0/60 media 27 max 31
+2026-12-19 19:20:00  MINUTO  modem perdas 0/60 media 3 max 21 | provedor perdas 0/60 media 9 max 18 | cloudflare perdas 0/60 media 26 max 33 | google perdas 1/60 media 27 max 33
+2026-12-19 19:21:00  MINUTO  modem perdas 0/60 media 3 max 8 | provedor perdas 0/60 media 11 max 28 | cloudflare perdas 0/60 media 26 max 37 | google perdas 0/60 media 26 max 37
+2026-12-19 19:22:00  MINUTO  modem perdas 0/60 media 2 max 20 | provedor perdas 1/60 media 10 max 31 | cloudflare perdas 0/60 media 24 max 47 | google perdas 0/60 media 26 max 35
+2026-12-19 19:23:00  MINUTO  modem perdas 0/60 media 3 max 16 | provedor perdas 0/60 media 9 max 22 | cloudflare perdas 0/60 media 24 max 39 | google perdas 0/60 media 27 max 49
+2026-12-19 19:24:00  MINUTO  modem perdas 0/60 media 3 max 25 | provedor perdas 0/60 media 11 max 25 | cloudflare perdas 0/60 media 24 max 41 | google perdas 0/60 media 26 max 39
+2026-12-19 19:25:00  MINUTO  modem perdas 0/60 media 1 max 8 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 26 max 40 | google perdas 0/60 media 27 max 29
+2026-12-19 19:26:00  MINUTO  modem perdas 0/60 media 2 max 18 | provedor perdas 0/60 media 10 max 28 | cloudflare perdas 0/60 media 26 max 41 | google perdas 0/60 media 27 max 47
+2026-12-19 19:27:00  MINUTO  modem perdas 0/60 media 1 max 17 | provedor perdas 0/60 media 11 max 22 | cloudflare perdas 0/60 media 25 max 31 | google perdas 0/60 media 28 max 38
+2026-12-19 19:28:00  MINUTO  modem perdas 0/60 media 3 max 5 | provedor perdas 0/60 media 10 max 16 | cloudflare perdas 0/60 media 26 max 28 | google perdas 0/60 media 27 max 41
+2026-12-19 19:29:00  MINUTO  modem perdas 0/60 media 3 max 12 | provedor perdas 0/60 media 9 max 13 | cloudflare perdas 0/60 media 25 max 49 | google perdas 0/60 media 27 max 39
+2026-12-19 19:30:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 9 max 15 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 27 max 48
+2026-12-19 19:31:00  MINUTO  modem perdas 0/60 media 2 max 22 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 25 max 37 | google perdas 0/60 media 27 max 40
+2026-12-19 19:32:00  MINUTO  modem perdas 0/60 media 2 max 18 | provedor perdas 0/60 media 10 max 32 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 26 max 50
+2026-12-19 19:33:00  MINUTO  modem perdas 0/60 media 2 max 25 | provedor perdas 0/60 media 10 max 23 | cloudflare perdas 0/60 media 26 max 42 | google perdas 0/60 media 27 max 43
+2026-12-19 19:34:00  MINUTO  modem perdas 0/60 media 2 max 11 | provedor perdas 0/60 media 11 max 24 | cloudflare perdas 0/60 media 25 max 46 | google perdas 0/60 media 28 max 40
+2026-12-19 19:35:00  MINUTO  modem perdas 0/60 media 3 max 24 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 25 max 34 | google perdas 0/60 media 27 max 31
+2026-12-19 19:36:00  MINUTO  modem perdas 0/60 media 2 max 14 | provedor perdas 0/60 media 9 max 25 | cloudflare perdas 0/60 media 25 max 40 | google perdas 0/60 media 27 max 33
+2026-12-19 19:37:00  MINUTO  modem perdas 0/60 media 2 max 25 | provedor perdas 0/60 media 10 max 24 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 28 max 36
+2026-12-19 19:38:00  MINUTO  modem perdas 0/60 media 2 max 15 | provedor perdas 0/60 media 9 max 18 | cloudflare perdas 0/60 media 26 max 28 | google perdas 0/60 media 27 max 45
+2026-12-19 19:39:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 10 max 24 | cloudflare perdas 0/60 media 25 max 31 | google perdas 0/60 media 28 max 48
+2026-12-19 19:40:00  MINUTO  modem perdas 0/60 media 3 max 10 | provedor perdas 0/60 media 9 max 28 | cloudflare perdas 0/60 media 24 max 34 | google perdas 0/60 media 27 max 36
+2026-12-19 19:41:20  FALHA   modem=3 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:21  FALHA   modem=3 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:22  FALHA   modem=5 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:23  FALHA   modem=2 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:24  FALHA   modem=5 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:25  FALHA   modem=3 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:26  FALHA   modem=4 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:27  FALHA   modem=2 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:28  FALHA   modem=3 provedor=PERDIDO cloudflare=PERDIDO google=PERDIDO
+2026-12-19 19:41:31  STEAM   queda 'I/O Operation Failed'  | [exemplo] ConnectionDisconnected('I/O Operation Failed')
+2026-12-19 19:41:33  DISCORD queda | [exemplo] [GatewaySocket] [WS CLOSED]
+2026-12-19 19:41:00  MINUTO  modem perdas 0/60 media 2 max 10 | provedor perdas 9/60 media 10 max 26 | cloudflare perdas 9/60 media 25 max 29 | google perdas 9/60 media 27 max 32
+2026-12-19 19:42:00  MINUTO  modem perdas 0/60 media 2 max 7 | provedor perdas 0/60 media 9 max 12 | cloudflare perdas 0/60 media 26 max 40 | google perdas 0/60 media 27 max 43
+2026-12-19 19:43:00  MINUTO  modem perdas 0/60 media 3 max 20 | provedor perdas 0/60 media 10 max 30 | cloudflare perdas 0/60 media 25 max 31 | google perdas 0/60 media 26 max 34
+2026-12-19 19:44:00  MINUTO  modem perdas 0/60 media 3 max 7 | provedor perdas 0/60 media 10 max 19 | cloudflare perdas 0/60 media 26 max 33 | google perdas 0/60 media 27 max 36
+2026-12-19 19:45:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 11 max 27 | cloudflare perdas 0/60 media 25 max 45 | google perdas 0/60 media 27 max 42
+2026-12-19 19:46:00  MINUTO  modem perdas 0/60 media 2 max 18 | provedor perdas 0/60 media 11 max 24 | cloudflare perdas 0/60 media 25 max 45 | google perdas 0/60 media 26 max 46
+2026-12-19 19:47:00  MINUTO  modem perdas 0/60 media 3 max 22 | provedor perdas 0/60 media 9 max 22 | cloudflare perdas 0/60 media 25 max 35 | google perdas 0/60 media 27 max 51
+2026-12-19 19:48:00  MINUTO  modem perdas 0/60 media 2 max 19 | provedor perdas 0/60 media 9 max 32 | cloudflare perdas 0/60 media 26 max 36 | google perdas 0/60 media 26 max 38
+2026-12-19 19:49:00  MINUTO  modem perdas 0/60 media 1 max 14 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 25 max 46 | google perdas 0/60 media 27 max 37
+2026-12-19 19:50:00  MINUTO  modem perdas 0/60 media 2 max 19 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 24 max 28 | google perdas 0/60 media 28 max 46
+2026-12-19 19:51:00  MINUTO  modem perdas 0/60 media 1 max 14 | provedor perdas 0/60 media 11 max 12 | cloudflare perdas 0/60 media 25 max 36 | google perdas 0/60 media 27 max 42
+2026-12-19 19:52:00  MINUTO  modem perdas 0/60 media 1 max 25 | provedor perdas 1/60 media 9 max 28 | cloudflare perdas 0/60 media 26 max 29 | google perdas 1/60 media 28 max 48
+2026-12-19 19:53:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 11 max 23 | cloudflare perdas 0/60 media 25 max 46 | google perdas 0/60 media 28 max 35
+2026-12-19 19:54:00  MINUTO  modem perdas 0/60 media 3 max 22 | provedor perdas 0/60 media 10 max 20 | cloudflare perdas 0/60 media 25 max 48 | google perdas 0/60 media 28 max 51
+2026-12-19 19:55:00  MINUTO  modem perdas 0/60 media 2 max 20 | provedor perdas 0/60 media 9 max 23 | cloudflare perdas 0/60 media 25 max 47 | google perdas 0/60 media 27 max 37
+2026-12-19 19:56:00  MINUTO  modem perdas 0/60 media 2 max 4 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 25 max 49 | google perdas 0/60 media 28 max 51
+2026-12-19 19:57:00  MINUTO  modem perdas 0/60 media 2 max 17 | provedor perdas 0/60 media 10 max 26 | cloudflare perdas 0/60 media 26 max 28 | google perdas 0/60 media 27 max 45
+2026-12-19 19:58:00  MINUTO  modem perdas 0/60 media 3 max 22 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 24 max 30 | google perdas 0/60 media 27 max 29
+2026-12-19 19:59:00  MINUTO  modem perdas 0/60 media 2 max 24 | provedor perdas 0/60 media 9 max 15 | cloudflare perdas 1/60 media 24 max 33 | google perdas 0/60 media 27 max 47
+2026-12-19 20:00:00  MINUTO  modem perdas 0/60 media 1 max 6 | provedor perdas 0/60 media 11 max 15 | cloudflare perdas 0/60 media 26 max 45 | google perdas 0/60 media 26 max 50
+2026-12-19 20:01:00  MINUTO  modem perdas 0/60 media 2 max 11 | provedor perdas 0/60 media 9 max 31 | cloudflare perdas 0/60 media 26 max 38 | google perdas 0/60 media 26 max 45
+2026-12-19 20:02:00  MINUTO  modem perdas 0/60 media 2 max 11 | provedor perdas 0/60 media 9 max 24 | cloudflare perdas 0/60 media 24 max 30 | google perdas 0/60 media 28 max 33
+2026-12-19 20:03:00  MINUTO  modem perdas 0/60 media 1 max 23 | provedor perdas 0/60 media 10 max 23 | cloudflare perdas 0/60 media 25 max 34 | google perdas 0/60 media 27 max 40
+2026-12-19 20:04:00  MINUTO  modem perdas 0/60 media 2 max 11 | provedor perdas 0/60 media 10 max 31 | cloudflare perdas 0/60 media 25 max 32 | google perdas 1/60 media 27 max 49
+2026-12-19 20:05:00  MINUTO  modem perdas 0/60 media 2 max 26 | provedor perdas 0/60 media 10 max 17 | cloudflare perdas 1/60 media 24 max 47 | google perdas 0/60 media 27 max 42
+2026-12-19 20:06:00  MINUTO  modem perdas 0/60 media 2 max 15 | provedor perdas 0/60 media 10 max 20 | cloudflare perdas 0/60 media 25 max 46 | google perdas 0/60 media 27 max 40
+2026-12-19 20:07:00  MINUTO  modem perdas 0/60 media 2 max 18 | provedor perdas 0/60 media 11 max 33 | cloudflare perdas 0/60 media 25 max 29 | google perdas 0/60 media 27 max 47
+2026-12-19 20:08:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 11 max 27 | cloudflare perdas 0/60 media 24 max 29 | google perdas 0/60 media 26 max 35
+2026-12-19 20:09:00  MINUTO  modem perdas 0/60 media 3 max 13 | provedor perdas 0/60 media 9 max 34 | cloudflare perdas 0/60 media 25 max 32 | google perdas 0/60 media 28 max 36
+2026-12-19 20:10:00  MINUTO  modem perdas 0/60 media 2 max 19 | provedor perdas 0/60 media 10 max 12 | cloudflare perdas 0/60 media 24 max 34 | google perdas 0/60 media 28 max 40
+2026-12-19 20:11:00  MINUTO  modem perdas 0/60 media 3 max 21 | provedor perdas 0/60 media 10 max 14 | cloudflare perdas 1/60 media 24 max 42 | google perdas 0/60 media 27 max 33
+2026-12-19 20:12:00  MINUTO  modem perdas 0/60 media 1 max 9 | provedor perdas 0/60 media 10 max 18 | cloudflare perdas 0/60 media 25 max 36 | google perdas 0/60 media 27 max 50
+2026-12-19 20:13:00  MINUTO  modem perdas 0/60 media 2 max 17 | provedor perdas 0/60 media 9 max 13 | cloudflare perdas 0/60 media 24 max 40 | google perdas 1/60 media 28 max 38
+2026-12-19 20:14:00  MINUTO  modem perdas 0/60 media 1 max 20 | provedor perdas 0/60 media 11 max 29 | cloudflare perdas 0/60 media 26 max 28 | google perdas 0/60 media 26 max 45
+2026-12-19 20:15:00  MINUTO  modem perdas 0/60 media 1 max 10 | provedor perdas 0/60 media 11 max 18 | cloudflare perdas 0/60 media 26 max 44 | google perdas 0/60 media 26 max 32
+2026-12-19 20:16:00  MINUTO  modem perdas 0/60 media 2 max 16 | provedor perdas 0/60 media 9 max 19 | cloudflare perdas 0/60 media 26 max 41 | google perdas 0/60 media 28 max 47
+2026-12-19 20:17:00  MINUTO  modem perdas 0/60 media 2 max 11 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 25 max 46 | google perdas 0/60 media 26 max 33
+2026-12-19 20:18:00  MINUTO  modem perdas 0/60 media 2 max 5 | provedor perdas 0/60 media 9 max 29 | cloudflare perdas 1/60 media 25 max 45 | google perdas 1/60 media 28 max 40
+2026-12-19 20:19:00  MINUTO  modem perdas 0/60 media 2 max 14 | provedor perdas 1/60 media 10 max 30 | cloudflare perdas 0/60 media 24 max 28 | google perdas 0/60 media 27 max 32
+2026-12-19 20:20:00  MINUTO  modem perdas 0/60 media 3 max 5 | provedor perdas 0/60 media 11 max 15 | cloudflare perdas 0/60 media 25 max 36 | google perdas 0/60 media 27 max 49
+2026-12-19 20:21:00  MINUTO  modem perdas 0/60 media 2 max 21 | provedor perdas 0/60 media 10 max 12 | cloudflare perdas 0/60 media 25 max 33 | google perdas 0/60 media 27 max 30
+2026-12-19 20:22:00  MINUTO  modem perdas 0/60 media 2 max 13 | provedor perdas 0/60 media 10 max 15 | cloudflare perdas 0/60 media 24 max 33 | google perdas 0/60 media 27 max 30
+2026-12-19 20:23:00  MINUTO  modem perdas 0/60 media 2 max 12 | provedor perdas 0/60 media 9 max 22 | cloudflare perdas 0/60 media 26 max 37 | google perdas 0/60 media 28 max 44
+2026-12-19 20:24:00  MINUTO  modem perdas 0/60 media 3 max 18 | provedor perdas 0/60 media 10 max 31 | cloudflare perdas 0/60 media 24 max 30 | google perdas 0/60 media 28 max 36
+2026-12-19 20:25:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 10 max 20 | cloudflare perdas 0/60 media 25 max 48 | google perdas 0/60 media 28 max 36
+2026-12-19 20:26:00  MINUTO  modem perdas 0/60 media 1 max 14 | provedor perdas 0/60 media 10 max 13 | cloudflare perdas 0/60 media 25 max 27 | google perdas 0/60 media 27 max 44
+2026-12-19 20:27:00  MINUTO  modem perdas 0/60 media 3 max 25 | provedor perdas 0/60 media 10 max 26 | cloudflare perdas 0/60 media 24 max 34 | google perdas 0/60 media 27 max 51
+2026-12-19 20:28:00  MINUTO  modem perdas 0/60 media 2 max 26 | provedor perdas 0/60 media 11 max 18 | cloudflare perdas 0/60 media 26 max 38 | google perdas 0/60 media 27 max 32
+2026-12-19 20:29:00  MINUTO  modem perdas 0/60 media 1 max 8 | provedor perdas 0/60 media 11 max 18 | cloudflare perdas 0/60 media 26 max 31 | google perdas 0/60 media 27 max 34
+2026-12-19 20:30:00  MINUTO  modem perdas 0/60 media 3 max 20 | provedor perdas 0/60 media 11 max 14 | cloudflare perdas 0/60 media 25 max 47 | google perdas 0/60 media 27 max 33
+2026-12-19 20:31:00  MINUTO  modem perdas 0/60 media 1 max 12 | provedor perdas 0/60 media 11 max 19 | cloudflare perdas 0/60 media 25 max 29 | google perdas 0/60 media 26 max 39
+2026-12-19 20:32:00  MINUTO  modem perdas 0/60 media 1 max 14 | provedor perdas 0/60 media 10 max 17 | cloudflare perdas 0/60 media 26 max 38 | google perdas 0/60 media 27 max 46
+2026-12-19 20:33:00  MINUTO  modem perdas 0/60 media 2 max 18 | provedor perdas 0/60 media 9 max 32 | cloudflare perdas 0/60 media 24 max 37 | google perdas 0/60 media 26 max 48
+2026-12-19 20:34:00  MINUTO  modem perdas 0/60 media 2 max 7 | provedor perdas 0/60 media 10 max 17 | cloudflare perdas 0/60 media 26 max 39 | google perdas 0/60 media 28 max 48
+2026-12-19 20:35:00  MINUTO  modem perdas 0/60 media 1 max 4 | provedor perdas 0/60 media 11 max 15 | cloudflare perdas 0/60 media 25 max 43 | google perdas 0/60 media 28 max 36
+2026-12-19 20:36:00  MINUTO  modem perdas 0/60 media 2 max 12 | provedor perdas 0/60 media 10 max 21 | cloudflare perdas 0/60 media 25 max 37 | google perdas 0/60 media 27 max 29
+2026-12-19 20:37:20  FALHA   modem=4 provedor=10 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:21  FALHA   modem=3 provedor=11 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:22  FALHA   modem=5 provedor=11 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:23  FALHA   modem=2 provedor=11 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:24  FALHA   modem=3 provedor=12 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:25  FALHA   modem=3 provedor=11 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:26  FALHA   modem=3 provedor=10 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:27  FALHA   modem=4 provedor=10 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:28  FALHA   modem=3 provedor=12 cloudflare=PERDIDO google=PERDIDO
+2026-12-19 20:37:31  STEAM   queda 'I/O Operation Failed'  | [exemplo] ConnectionDisconnected('I/O Operation Failed')
+2026-12-19 20:37:33  DISCORD queda | [exemplo] [GatewaySocket] [WS CLOSED]
+2026-12-19 20:37:00  MINUTO  modem perdas 0/60 media 2 max 14 | provedor perdas 0/60 media 10 max 15 | cloudflare perdas 9/60 media 25 max 41 | google perdas 9/60 media 27 max 47
+2026-12-19 20:38:00  MINUTO  modem perdas 0/60 media 3 max 14 | provedor perdas 0/60 media 9 max 13 | cloudflare perdas 0/60 media 24 max 40 | google perdas 0/60 media 28 max 45
+2026-12-19 20:39:00  MINUTO  modem perdas 0/60 media 2 max 9 | provedor perdas 0/60 media 10 max 30 | cloudflare perdas 0/60 media 25 max 27 | google perdas 0/60 media 26 max 33
+2026-12-19 20:40:00  MINUTO  modem perdas 0/60 media 2 max 21 | provedor perdas 1/60 media 9 max 24 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 27 max 43
+2026-12-19 20:41:00  MINUTO  modem perdas 0/60 media 1 max 20 | provedor perdas 0/60 media 10 max 19 | cloudflare perdas 0/60 media 26 max 47 | google perdas 0/60 media 27 max 33
+2026-12-19 20:42:00  MINUTO  modem perdas 0/60 media 3 max 10 | provedor perdas 0/60 media 11 max 12 | cloudflare perdas 0/60 media 25 max 49 | google perdas 0/60 media 28 max 34
+2026-12-19 20:43:00  MINUTO  modem perdas 0/60 media 2 max 14 | provedor perdas 0/60 media 9 max 27 | cloudflare perdas 0/60 media 26 max 31 | google perdas 0/60 media 27 max 39
+2026-12-19 20:44:00  MINUTO  modem perdas 0/60 media 1 max 7 | provedor perdas 1/60 media 11 max 24 | cloudflare perdas 0/60 media 25 max 33 | google perdas 0/60 media 28 max 46
+2026-12-19 20:45:00  MINUTO  modem perdas 0/60 media 3 max 5 | provedor perdas 0/60 media 9 max 13 | cloudflare perdas 0/60 media 26 max 30 | google perdas 1/60 media 26 max 45
+2026-12-19 20:46:00  MINUTO  modem perdas 0/60 media 2 max 20 | provedor perdas 0/60 media 10 max 32 | cloudflare perdas 0/60 media 24 max 41 | google perdas 0/60 media 27 max 41
+2026-12-19 20:47:00  MINUTO  modem perdas 0/60 media 3 max 13 | provedor perdas 0/60 media 10 max 32 | cloudflare perdas 0/60 media 24 max 40 | google perdas 0/60 media 27 max 35
+2026-12-19 20:48:00  MINUTO  modem perdas 0/60 media 2 max 26 | provedor perdas 0/60 media 11 max 13 | cloudflare perdas 0/60 media 25 max 34 | google perdas 0/60 media 28 max 38
+2026-12-19 20:49:00  MINUTO  modem perdas 0/60 media 3 max 10 | provedor perdas 0/60 media 11 max 32 | cloudflare perdas 0/60 media 24 max 35 | google perdas 0/60 media 26 max 33
+2026-12-19 20:50:00  MINUTO  modem perdas 0/60 media 3 max 8 | provedor perdas 0/60 media 9 max 30 | cloudflare perdas 0/60 media 24 max 34 | google perdas 0/60 media 27 max 40
+2026-12-19 20:51:00  MINUTO  modem perdas 0/60 media 2 max 9 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 25 max 31 | google perdas 0/60 media 28 max 31
+2026-12-19 20:52:00  MINUTO  modem perdas 0/60 media 1 max 19 | provedor perdas 0/60 media 10 max 16 | cloudflare perdas 0/60 media 25 max 42 | google perdas 0/60 media 28 max 50
+2026-12-19 20:53:00  MINUTO  modem perdas 0/60 media 3 max 25 | provedor perdas 0/60 media 9 max 19 | cloudflare perdas 0/60 media 26 max 45 | google perdas 0/60 media 27 max 40
+2026-12-19 20:54:00  MINUTO  modem perdas 0/60 media 3 max 4 | provedor perdas 0/60 media 9 max 25 | cloudflare perdas 0/60 media 26 max 28 | google perdas 0/60 media 27 max 47
+2026-12-19 20:55:00  MINUTO  modem perdas 0/60 media 2 max 26 | provedor perdas 0/60 media 10 max 32 | cloudflare perdas 0/60 media 25 max 27 | google perdas 0/60 media 28 max 31
+2026-12-19 20:56:00  MINUTO  modem perdas 0/60 media 3 max 20 | provedor perdas 0/60 media 9 max 24 | cloudflare perdas 0/60 media 25 max 39 | google perdas 0/60 media 28 max 42
+2026-12-19 20:57:00  MINUTO  modem perdas 0/60 media 3 max 9 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 24 max 45 | google perdas 0/60 media 27 max 40
+2026-12-19 20:58:00  MINUTO  modem perdas 0/60 media 2 max 23 | provedor perdas 0/60 media 10 max 29 | cloudflare perdas 0/60 media 24 max 38 | google perdas 0/60 media 26 max 44
+2026-12-19 20:59:00  MINUTO  modem perdas 0/60 media 3 max 17 | provedor perdas 1/60 media 11 max 12 | cloudflare perdas 0/60 media 26 max 28 | google perdas 0/60 media 27 max 31
+2026-12-19 21:00:00  MINUTO  modem perdas 0/60 media 2 max 7 | provedor perdas 0/60 media 11 max 12 | cloudflare perdas 0/60 media 24 max 40 | google perdas 0/60 media 28 max 37
+2026-12-19 21:01:00  MINUTO  modem perdas 0/60 media 2 max 22 | provedor perdas 0/60 media 11 max 26 | cloudflare perdas 0/60 media 25 max 48 | google perdas 0/60 media 26 max 33
+2026-12-19 21:02:00  MINUTO  modem perdas 0/60 media 3 max 16 | provedor perdas 1/60 media 11 max 26 | cloudflare perdas 0/60 media 25 max 45 | google perdas 0/60 media 27 max 38
+2026-12-19 21:03:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 11 max 26 | cloudflare perdas 0/60 media 26 max 33 | google perdas 0/60 media 26 max 30
+2026-12-19 21:04:00  MINUTO  modem perdas 0/60 media 3 max 18 | provedor perdas 0/60 media 10 max 12 | cloudflare perdas 0/60 media 24 max 37 | google perdas 0/60 media 26 max 38
+2026-12-19 21:05:00  MINUTO  modem perdas 0/60 media 1 max 21 | provedor perdas 0/60 media 10 max 20 | cloudflare perdas 0/60 media 25 max 30 | google perdas 0/60 media 28 max 44
+2026-12-19 21:06:00  MINUTO  modem perdas 0/60 media 3 max 20 | provedor perdas 0/60 media 9 max 23 | cloudflare perdas 0/60 media 25 max 47 | google perdas 0/60 media 28 max 46
+2026-12-19 21:07:00  MINUTO  modem perdas 0/60 media 2 max 21 | provedor perdas 0/60 media 10 max 23 | cloudflare perdas 0/60 media 24 max 38 | google perdas 0/60 media 27 max 46
+2026-12-19 21:08:00  MINUTO  modem perdas 0/60 media 2 max 18 | provedor perdas 0/60 media 9 max 28 | cloudflare perdas 0/60 media 24 max 45 | google perdas 0/60 media 26 max 42
+2026-12-19 21:09:00  MINUTO  modem perdas 0/60 media 2 max 16 | provedor perdas 0/60 media 9 max 17 | cloudflare perdas 0/60 media 26 max 44 | google perdas 0/60 media 27 max 33
+2026-12-19 21:10:00  MINUTO  modem perdas 0/60 media 2 max 17 | provedor perdas 0/60 media 9 max 33 | cloudflare perdas 0/60 media 25 max 33 | google perdas 0/60 media 28 max 40
+2026-12-19 21:11:00  MINUTO  modem perdas 0/60 media 2 max 12 | provedor perdas 0/60 media 9 max 18 | cloudflare perdas 0/60 media 25 max 46 | google perdas 0/60 media 26 max 46
+2026-12-19 21:12:00  MINUTO  modem perdas 0/60 media 1 max 6 | provedor perdas 0/60 media 11 max 12 | cloudflare perdas 0/60 media 24 max 31 | google perdas 0/60 media 28 max 30
+2026-12-19 21:13:00  MINUTO  modem perdas 0/60 media 2 max 12 | provedor perdas 0/60 media 10 max 30 | cloudflare perdas 0/60 media 25 max 42 | google perdas 0/60 media 27 max 41
+2026-12-19 21:14:00  MINUTO  modem perdas 0/60 media 2 max 8 | provedor perdas 1/60 media 9 max 28 | cloudflare perdas 0/60 media 26 max 45 | google perdas 1/60 media 27 max 44
+2026-12-19 21:15:00  MINUTO  modem perdas 0/60 media 2 max 19 | provedor perdas 0/60 media 10 max 23 | cloudflare perdas 0/60 media 25 max 33 | google perdas 0/60 media 27 max 48
+2026-12-19 21:16:00  MINUTO  modem perdas 0/60 media 1 max 17 | provedor perdas 0/60 media 9 max 15 | cloudflare perdas 0/60 media 24 max 30 | google perdas 0/60 media 28 max 51
+2026-12-19 21:17:00  MINUTO  modem perdas 0/60 media 3 max 19 | provedor perdas 0/60 media 9 max 33 | cloudflare perdas 1/60 media 26 max 45 | google perdas 0/60 media 28 max 30
+2026-12-19 21:18:00  MINUTO  modem perdas 0/60 media 1 max 8 | provedor perdas 0/60 media 10 max 33 | cloudflare perdas 1/60 media 25 max 37 | google perdas 1/60 media 26 max 30
+2026-12-19 21:19:00  MINUTO  modem perdas 0/60 media 2 max 7 | provedor perdas 0/60 media 10 max 25 | cloudflare perdas 0/60 media 24 max 38 | google perdas 0/60 media 26 max 48
+2026-12-19 21:20:00  MINUTO  modem perdas 0/60 media 2 max 17 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 24 max 30 | google perdas 0/60 media 27 max 32
+2026-12-19 21:21:00  MINUTO  modem perdas 0/60 media 2 max 20 | provedor perdas 0/60 media 10 max 19 | cloudflare perdas 0/60 media 25 max 36 | google perdas 0/60 media 26 max 51
+2026-12-19 21:22:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 9 max 31 | cloudflare perdas 0/60 media 25 max 27 | google perdas 0/60 media 26 max 40
+2026-12-19 21:23:00  MINUTO  modem perdas 0/60 media 1 max 11 | provedor perdas 1/60 media 10 max 34 | cloudflare perdas 0/60 media 25 max 31 | google perdas 0/60 media 28 max 43
+2026-12-19 21:24:00  MINUTO  modem perdas 0/60 media 2 max 10 | provedor perdas 0/60 media 11 max 12 | cloudflare perdas 0/60 media 26 max 38 | google perdas 0/60 media 28 max 46
+2026-12-19 21:25:00  MINUTO  modem perdas 0/60 media 3 max 5 | provedor perdas 0/60 media 11 max 27 | cloudflare perdas 0/60 media 24 max 47 | google perdas 0/60 media 26 max 50
+2026-12-19 21:26:00  MINUTO  modem perdas 0/60 media 2 max 8 | provedor perdas 0/60 media 11 max 20 | cloudflare perdas 0/60 media 25 max 30 | google perdas 0/60 media 28 max 43
+2026-12-19 21:27:00  MINUTO  modem perdas 0/60 media 2 max 17 | provedor perdas 0/60 media 10 max 22 | cloudflare perdas 0/60 media 25 max 41 | google perdas 0/60 media 27 max 40
+2026-12-19 21:28:00  MINUTO  modem perdas 0/60 media 3 max 21 | provedor perdas 0/60 media 10 max 26 | cloudflare perdas 0/60 media 25 max 37 | google perdas 0/60 media 28 max 44
+2026-12-19 21:29:00  MINUTO  modem perdas 0/60 media 2 max 14 | provedor perdas 0/60 media 11 max 32 | cloudflare perdas 0/60 media 25 max 28 | google perdas 0/60 media 27 max 37
+2026-12-19 21:30:31  STEAM   queda 'I/O Operation Failed'  | [exemplo] ConnectionDisconnected('I/O Operation Failed')
+2026-12-19 21:30:33  DISCORD queda | [exemplo] [GatewaySocket] [WS CLOSED]
+2026-12-19 21:30:00  MINUTO  modem perdas 0/60 media 2 max 9 | provedor perdas 0/60 media 10 max 22 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 27 max 34
+2026-12-19 21:31:00  MINUTO  modem perdas 0/60 media 2 max 5 | provedor perdas 0/60 media 10 max 25 | cloudflare perdas 0/60 media 25 max 42 | google perdas 0/60 media 27 max 37
+2026-12-19 21:32:00  MINUTO  modem perdas 0/60 media 2 max 8 | provedor perdas 0/60 media 11 max 15 | cloudflare perdas 0/60 media 24 max 41 | google perdas 0/60 media 27 max 49
+2026-12-19 21:33:00  MINUTO  modem perdas 0/60 media 2 max 15 | provedor perdas 0/60 media 11 max 25 | cloudflare perdas 0/60 media 25 max 30 | google perdas 1/60 media 28 max 32
+2026-12-19 21:34:00  MINUTO  modem perdas 0/60 media 2 max 5 | provedor perdas 0/60 media 10 max 26 | cloudflare perdas 0/60 media 25 max 34 | google perdas 0/60 media 28 max 37
+2026-12-19 21:35:00  MINUTO  modem perdas 0/60 media 2 max 24 | provedor perdas 0/60 media 11 max 33 | cloudflare perdas 0/60 media 25 max 36 | google perdas 0/60 media 26 max 49
+2026-12-19 21:36:00  MINUTO  modem perdas 0/60 media 2 max 24 | provedor perdas 0/60 media 10 max 28 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 26 max 34
+2026-12-19 21:37:00  MINUTO  modem perdas 0/60 media 2 max 11 | provedor perdas 0/60 media 9 max 23 | cloudflare perdas 0/60 media 25 max 29 | google perdas 0/60 media 27 max 47
+2026-12-19 21:38:00  MINUTO  modem perdas 0/60 media 1 max 17 | provedor perdas 0/60 media 10 max 31 | cloudflare perdas 0/60 media 26 max 46 | google perdas 0/60 media 27 max 48
+2026-12-19 21:39:00  MINUTO  modem perdas 0/60 media 3 max 14 | provedor perdas 1/60 media 10 max 16 | cloudflare perdas 0/60 media 26 max 35 | google perdas 0/60 media 27 max 51
+2026-12-19 21:40:00  MINUTO  modem perdas 0/60 media 2 max 10 | provedor perdas 0/60 media 11 max 14 | cloudflare perdas 1/60 media 26 max 49 | google perdas 0/60 media 26 max 49
+2026-12-19 21:41:00  MINUTO  modem perdas 0/60 media 1 max 13 | provedor perdas 0/60 media 11 max 24 | cloudflare perdas 0/60 media 25 max 41 | google perdas 0/60 media 27 max 29
+2026-12-19 21:42:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 10 max 23 | cloudflare perdas 0/60 media 24 max 37 | google perdas 0/60 media 26 max 44
+2026-12-19 21:43:00  MINUTO  modem perdas 0/60 media 1 max 24 | provedor perdas 0/60 media 10 max 25 | cloudflare perdas 0/60 media 25 max 40 | google perdas 0/60 media 26 max 49
+2026-12-19 21:44:00  MINUTO  modem perdas 0/60 media 2 max 9 | provedor perdas 0/60 media 9 max 15 | cloudflare perdas 1/60 media 25 max 36 | google perdas 0/60 media 28 max 49
+2026-12-19 21:45:00  MINUTO  modem perdas 0/60 media 2 max 15 | provedor perdas 0/60 media 11 max 19 | cloudflare perdas 1/60 media 24 max 43 | google perdas 0/60 media 27 max 39
+2026-12-19 21:46:00  MINUTO  modem perdas 0/60 media 1 max 13 | provedor perdas 0/60 media 9 max 20 | cloudflare perdas 0/60 media 24 max 48 | google perdas 0/60 media 27 max 37
+2026-12-19 21:47:00  MINUTO  modem perdas 0/60 media 2 max 21 | provedor perdas 0/60 media 10 max 18 | cloudflare perdas 0/60 media 26 max 40 | google perdas 1/60 media 28 max 49
+2026-12-19 21:48:00  MINUTO  modem perdas 0/60 media 2 max 12 | provedor perdas 0/60 media 10 max 17 | cloudflare perdas 0/60 media 26 max 37 | google perdas 0/60 media 28 max 42
+2026-12-19 21:49:00  MINUTO  modem perdas 0/60 media 2 max 20 | provedor perdas 0/60 media 11 max 18 | cloudflare perdas 0/60 media 24 max 40 | google perdas 0/60 media 27 max 36
+2026-12-19 21:50:00  MINUTO  modem perdas 0/60 media 2 max 26 | provedor perdas 0/60 media 11 max 32 | cloudflare perdas 0/60 media 26 max 46 | google perdas 0/60 media 27 max 42
+2026-12-19 21:51:00  MINUTO  modem perdas 0/60 media 2 max 5 | provedor perdas 0/60 media 10 max 29 | cloudflare perdas 0/60 media 25 max 44 | google perdas 0/60 media 26 max 50
+2026-12-19 21:52:00  MINUTO  modem perdas 0/60 media 2 max 24 | provedor perdas 0/60 media 9 max 19 | cloudflare perdas 0/60 media 25 max 43 | google perdas 0/60 media 28 max 43
+2026-12-19 21:53:00  MINUTO  modem perdas 0/60 media 3 max 14 | provedor perdas 0/60 media 10 max 34 | cloudflare perdas 0/60 media 26 max 29 | google perdas 0/60 media 27 max 49
+2026-12-19 21:54:00  MINUTO  modem perdas 0/60 media 1 max 19 | provedor perdas 0/60 media 10 max 19 | cloudflare perdas 0/60 media 25 max 28 | google perdas 0/60 media 27 max 42
+2026-12-19 21:55:00  MINUTO  modem perdas 0/60 media 1 max 21 | provedor perdas 0/60 media 10 max 27 | cloudflare perdas 0/60 media 24 max 46 | google perdas 0/60 media 28 max 36
+2026-12-19 21:56:00  MINUTO  modem perdas 0/60 media 1 max 8 | provedor perdas 0/60 media 11 max 22 | cloudflare perdas 0/60 media 25 max 29 | google perdas 1/60 media 28 max 42
+2026-12-19 21:57:00  MINUTO  modem perdas 0/60 media 2 max 7 | provedor perdas 0/60 media 10 max 22 | cloudflare perdas 0/60 media 25 max 30 | google perdas 0/60 media 27 max 30
+2026-12-19 21:58:00  MINUTO  modem perdas 0/60 media 3 max 11 | provedor perdas 0/60 media 10 max 26 | cloudflare perdas 0/60 media 24 max 28 | google perdas 0/60 media 26 max 39
+2026-12-19 21:59:00  MINUTO  modem perdas 0/60 media 2 max 6 | provedor perdas 0/60 media 9 max 24 | cloudflare perdas 0/60 media 24 max 29 | google perdas 0/60 media 28 max 39

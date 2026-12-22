@@ -1,0 +1,6 @@
+*.exe
+partes/
+/dados/
+/voz/
+hub.json
+resultados.json

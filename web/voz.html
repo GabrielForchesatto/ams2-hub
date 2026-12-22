@@ -1,0 +1,31 @@
+<section id="voz" hidden><header><h1>Expulsar por voz</h1><button data-liga="voz"></button></header>
+<div class="cx"><dl><dt>Escuta</dt><dd id="v-est"></dd><dt><label for="v-mic">Microfone</label></dt><dd><select id="v-mic"></select></dd><dt>Nível</dt><dd><div class="nivel"><i id="v-niv"></i></div></dd><dt>Última frase</dt><dd id="v-fra"></dd></dl></div>
+<div class="faixa" id="v-avi" hidden><p></p></div>
+<h2>Pilotos no lobby</h2><div class="cx tab" id="v-pil"></div>
+<h2>Testar sem expulsar</h2><div class="cx"><form class="sim" id="fSim"><label>Frase<input type="text" id="frase" placeholder="Claude, expulsar Hugo" autocomplete="off"></label><button>Testar frase</button></form><p id="simRes" role="status" style="margin-top:8px" hidden></p></div>
+<details id="dVoz"><summary>Apelidos, voz de resposta e registro</summary><div class="bts"><button data-voz="abrirconfig">Abrir configuração</button><button data-voz="relerconfig" data-ok="Configuração recarregada.">Recarregar configuração</button><button data-voz="testarvoz">Testar voz</button></div><pre id="v-reg"></pre></details><dialog id="grava" aria-labelledby="gt"><h2 id="gt"></h2><p style="margin-bottom:0" class="dim">Fale só o nome, do jeito que vai falar na corrida. São 3 vezes.</p><ol class="vezes" id="g-v"></ol><div class="nivel" style="width:100%"><i id="g-niv"></i></div><p id="g-msg" role="status" style="margin-top:16px"></p><div class="bs"><button id="g-sai">Cancelar</button></div></dialog>
+</section>
+<script>
+let V=null,vozErro='';
+// O nível do microfone muda rápido: esta tela pergunta direto ao app da voz, 4 vezes por segundo.
+async function leVoz(){try{V=await pede('/voz/tela');vozErro='';pintaVoz()}catch(e){if(e.message!=vozErro){vozErro=e.message;tx($('#v-est'),e.message,'ruim')}}}
+(async()=>{for(;;){if(tela=='voz'&&!document.hidden&&E&&!caiu)await leVoz();await new Promise(r=>setTimeout(r,vozErro?2000:250))}})();
+Telas.voz={abre:()=>Promise.all([mics(),vozReg()])};
+let assPil='';
+function pintaVoz(){const v=V,i=V,bom=i.texto=='Ouvindo';tx($('#v-est'),bom&&v.situacao!='Ouvindo'?v.situacao:i.texto,!i.on?'dim':bom?'on':'ruim');const n=`scaleX(${Math.min(1,v.nivel)})`;$('#v-niv').style.transform=$('#g-niv').style.transform=n;tx($('#v-fra'),v.frase||'Nenhuma',v.frase?'':'dim');
+ $('#v-avi').hidden=!v.avisos.length;tx($('#v-avi p'),v.avisos.join(' '));
+ const a=JSON.stringify([v.sinal,i.on,E.servidor.estado,v.pilotos]);if(a!=assPil){assPil=a;const c=$('#v-pil');c.replaceChildren();
+  if(!v.sinal||E.servidor.estado!='on')c.append(el('p',{className:'dim',textContent:E.servidor.estado=='on'?'O servidor ainda não mandou a lista de pilotos.':'A lista aparece quando o servidor estiver ligado.'}));
+  else if(!v.pilotos.length)c.append(el('p',{className:'dim',textContent:'Nenhum piloto no lobby.'}));
+  else{const t=el('table',{},el('tr',{},el('th',{textContent:'Piloto'}),...(i.on?[el('th',{textContent:'Como falar'}),el('th',{className:'r',textContent:'Sua voz'})]:[])));
+   for(const p of v.pilotos){const l=el('tr',{},el('td',{textContent:p.nome}));if(i.on){const f=[...p.falar,...(p.gravada?['a sua gravação']:[])];
+     l.append(p.protegido?el('td',{className:'dim',textContent:'Protegido, não pode ser expulso'}):f.length?el('td',{textContent:f.join(' ou ')+(p.aviso&&p.aviso!='precisa de apelido'?` (${p.aviso})`:'')}):el('td',{className:'dim',textContent:'Nome difícil de reconhecer. Grave a sua voz.'}));
+     const bs=el('div',{className:'bs'});if(!p.protegido){const g=el('button',{textContent:p.gravada?'Gravar de novo':'Gravar minha voz','aria-label':(p.gravada?'Gravar de novo a voz para ':'Gravar minha voz para ')+p.nome});g.onclick=()=>faz(g,'',()=>pede('/voz/gravar',{nick:p.nome}));if(p.gravada){const x=el('button',{className:'perigo',textContent:'Excluir gravação','aria-label':'Excluir a gravação de '+p.nome});x.onclick=()=>{if(x.dataset.certo)faz(x,'',async()=>{await pede('/voz/apagarvoz',{nick:p.nome});assPil='';aviso('Gravação excluída.')});else{x.dataset.certo=1;x.textContent='Excluir de vez';setTimeout(()=>{delete x.dataset.certo;x.textContent='Excluir gravação'},5000)}};bs.append(x)}bs.append(g)}l.append(el('td',{className:'r'},bs))}t.append(l)}c.append(t)}}
+ const g=v.gravacao,d=$('#grava');if(g){if(!d.open)d.showModal();tx($('#gt'),`Gravar "${g.nick}"`);tx($('#g-msg'),g.mensagem,g.erro?'ruim':'');tx($('#g-sai'),g.pronto?'Fechar':'Cancelar');$('#g-v').replaceChildren(...[0,1,2].map(k=>el('li',{className:k<g.feitas?'on':k==g.feitas?'ag':'',textContent:k<g.feitas?'Gravada':k==g.feitas?'Ouvindo…':`${k+1}ª vez`})))}else if(d.open)d.close()}
+$('#g-sai').onclick=()=>faz($('#g-sai'),'',()=>pede('/voz/gravarfim',{}));$('#grava').oncancel=e=>{e.preventDefault();$('#g-sai').click()};
+async function mics(){const m=await pede('/voz/microfones'),s=$('#v-mic');s.replaceChildren(el('option',{value:'',textContent:'Padrão do Windows'}),...m.lista.map(n=>el('option',{value:n,textContent:n})));const a=m.atual&&m.lista.find(n=>n.toLowerCase().includes(m.atual.toLowerCase()));if(m.atual&&!a)s.append(el('option',{value:m.atual,textContent:m.atual+' (desconectado)'}));s.value=a||m.atual||''}
+$('#v-mic').onchange=e=>pede('/voz/microfone',{nome:e.target.value}).then(()=>aviso('Microfone trocado.'),x=>aviso(x.message));
+$('#fSim').onsubmit=e=>{e.preventDefault();const b=$('#fSim button');faz(b,'',async()=>{const r=await pede('/voz/simular',{frase:$('#frase').value});$('#simRes').hidden=false;tx($('#simRes'),r.texto)})};
+A('[data-voz]').forEach(b=>b.onclick=()=>faz(b,'',async()=>{await pede('/voz/'+b.dataset.voz,{});assPil='';if(b.dataset.ok)aviso(b.dataset.ok);if(b.dataset.voz=='relerconfig')mics()}));
+const vozReg=async()=>{if($('#dVoz').open)tx($('#v-reg'),(await pede('/voz/registro')).texto||'Nada registrado ainda.')};$('#dVoz').ontoggle=()=>vozReg().catch(()=>{});
+</script>
