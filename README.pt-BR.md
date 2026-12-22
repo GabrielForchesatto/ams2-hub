@@ -6,29 +6,23 @@ Um programa de Windows para quem hospeda um **servidor dedicado** de Automobilis
 
 > **É só para o servidor dedicado** (*Automobilista 2 - Dedicated Server*, na Steam), rodando no mesmo PC. Ele não tem nada para lobbies criados pelo menu do jogo e não inclui mods de carros.
 
-## Como começou
+## O que resolve
 
-A noite de corrida começava comigo abrindo quatro programas: o console do servidor, o de voz, o gravador do servidor e o da rede. Numa dessas, o da rede ficou seis dias parado sem eu perceber. Fiz o Hub para ter que abrir um só.
+O servidor dedicado é operado por um arquivo de texto e um console. O Hub reúne essa operação em uma janela, junto com resultados, expulsão por voz, incidentes e monitores.
 
-Um botão liga o servidor, e o que estiver marcado liga junto. A senha fica na mesma tela, porque trocá-la exigia abrir o `server.cfg` num editor de texto.
+## Recursos
 
-Por dentro, cada tela é um programa separado. Dá para trocar a de resultados no meio de uma corrida sem que ninguém caia. Se o próprio Hub fechar, o servidor continua ligado, e o Hub o reconhece quando reabre.
-
-Os resultados foram os últimos a se mudar para cá. Eles já foram uma página à parte, mas sem o servidor não há o que mostrar, então o lugar deles é este.
-
-## O que ele faz
-
-| O quê | Por quê |
+| Recurso | Descrição |
 |---|---|
-| **Ligar e desligar o servidor dedicado** com um botão, com a senha de entrada na mesma tela | Hospedar exigia editar o `server.cfg` na mão e deixar uma janela de console aberta |
-| **Resultados**: classificação, corridas, pilotos e recordes por pista, preenchidos pelo próprio servidor | O servidor grava toda corrida num arquivo feito para máquinas. Eu queria um campeonato sem planilha |
-| **Expulsar por voz**: diga a frase, que você pode trocar, e o nome do piloto. [Alguns nicks precisam de treino](https://github.com/GabrielForchesatto/ams2-voice-kick/blob/main/README.pt-BR.md#nem-todo-nick-funciona-de-cara) | Quem organiza também está correndo e não pode largar o volante para abrir o menu do lobby |
-| **Pontos de incidente** cobrados só de quem causou a batida | O servidor avisa o contato, mas não diz quem causou. A minha primeira versão cobrava dos dois |
-| **Monitor do servidor**: processador, memória, envio de internet e ping dos pilotos, segundo a segundo, comparados com outra corrida | Quando a corrida trava, mostra se o problema é o servidor, o PC ou a internet |
-| **Monitor de rede**: quedas do Steam e do Discord, e onde a conexão falhou | Eu caía das corridas e precisava saber se era o jogo, o modem ou o provedor |
-| **Cada tela é um programa separado** | Atualizar ou fechar um deles não mexe na corrida em andamento |
+| **Servidor** | Liga, desliga e define a senha de entrada. Expulsar por voz e os monitores podem ligar junto |
+| **Resultados** | Classificação, corridas, pilotos e recordes por pista, preenchidos pelo servidor |
+| **Expulsar por voz** | Frase configurável seguida do nome do piloto. [Alguns nicks precisam de treino](https://github.com/GabrielForchesatto/ams2-voice-kick/blob/main/README.pt-BR.md#nem-todo-nick-funciona-de-cara) |
+| **Incidentes** | Pontos cobrados só de quem causou a batida |
+| **Monitor do servidor** | Processador, memória, envio de internet e ping dos pilotos, segundo a segundo, comparados com outra corrida |
+| **Monitor de rede** | Quedas da Steam e do Discord, com o trecho da conexão que falhou |
+| **Programas separados** | Cada tela é um programa próprio, que pode ser atualizado ou fechado sem afetar a corrida em andamento |
 
-## As telas, uma a uma
+## Telas
 
 Todas usam os dados de [`exemplo`](exemplo), com pilotos inventados.
 
@@ -52,23 +46,23 @@ Os pilotos do lobby e, ao lado de cada um, o que dizer para expulsar. O organiza
 
 ### Incidentes
 
-Quem causou contatos e quem foi atingido. Trovão 77 causou sete e tem 17 pontos; quem só foi atingido tem zero. Neste modo, "Só anotar", o servidor registra e não pune ninguém.
+Contatos causados e recebidos por piloto. No exemplo, Trovão 77 causou sete e tem 17 pontos; quem só foi atingido tem zero. No modo "Só anotar", o servidor registra e não pune ninguém.
 
 ![Pontos de incidente por piloto](docs/img/incidentes.png)
 
 ### Monitor do servidor
 
-A corrida travou por causa do servidor? Os gráficos mostram o processador e o envio de internet durante a corrida, e a tabela compara com outra. Aqui o servidor usou 11,6% de um núcleo, então não era ele.
+Os gráficos mostram o processador e o envio de internet do servidor durante a corrida, e a tabela compara com outra corrida. No exemplo, o servidor usou 11,6% de um núcleo do processador.
 
 ![Processador e envio durante uma corrida, comparados com outra](docs/img/monitor.png)
 
 ### Monitor de rede
 
-Três quedas em três horas, cada uma com um suspeito diferente: o modem ou o provedor cortando conexões, a rede do provedor mais adiante, e a ligação entre o provedor e o modem.
+Lista das quedas, com o que ainda respondia e o trecho provável da falha. No exemplo são três: conexões cortadas pelo modem ou pelo provedor, rede do provedor mais adiante, e ligação entre o provedor e o modem.
 
 ![Três quedas de conexão, cada uma com o seu suspeito](docs/img/rede.png)
 
-## O que a Reiza poderia levar para o jogo base
+## Sugestões para o jogo base
 
 1. Uma janela simples para o servidor dedicado: ligar, desligar, senha, sessão, pilotos e registro, sem arquivo de texto para editar.
 2. Ligar e desligar addons Lua por essa janela, com uma tela de ajustes para cada um.
@@ -142,8 +136,8 @@ Para a voz, copie a pasta `voz` do zip da Release, ou baixe a [biblioteca Vosk](
 
 - Ligar e desligar o servidor dedicado de verdade funcionou num teste curto. Falta uma noite de corrida inteira com o hub; os programas avulsos de voz e de monitoramento já foram usados em corridas.
 - O hub responde só neste PC (`localhost`), e a página de resultados só sai dele se você escolher. O reconhecimento de voz funciona sem internet.
-- A tela de resultados foi comparada com a versão anterior do painel em 451 corridas do meu servidor: os mesmos pontos, menos onde um piloto caiu e voltou, que o antigo contava duas vezes.
-- Carros e pistas que entraram no jogo depois da minha lista aparecem pelo número. Um `carros.json` ou `pistas.json` mais novo em `dados\resultados` completa os nomes.
+- A tela de resultados foi conferida com 451 corridas de um servidor real, contra a versão anterior do painel. As diferenças de pontos ficaram quase todas em pilotos que caíram e voltaram, contados duas vezes na versão anterior.
+- Carros e pistas que não estão na lista incluída aparecem pelo número. Um `carros.json` ou `pistas.json` mais novo em `dados\resultados` completa os nomes.
 - O monitor de rede faz ping no modem, no provedor, na Cloudflare e no Google. Nada mais sai do PC.
 - Os programas também existem separados: [expulsar por voz](https://github.com/GabrielForchesatto/ams2-voice-kick), [incidentes](https://github.com/GabrielForchesatto/ams2-incidents-addon), [monitor do servidor](https://github.com/GabrielForchesatto/ams2-server-monitor) e [monitor de rede](https://github.com/GabrielForchesatto/ams2-network-monitor).
 
