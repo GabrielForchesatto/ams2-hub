@@ -27,7 +27,7 @@ The Hub is a small Windows program that starts the dedicated server and shows th
 | **Voice kick**: say the trigger phrase, which you can change, and the driver's name. [Some nicknames need training](https://github.com/GabrielForchesatto/ams2-voice-kick#not-every-nickname-works-right-away) | The organiser is also racing and cannot leave the wheel to open the lobby menu |
 | **Incident points** charged only to whoever caused the crash | The server reports the contact, not who caused it. My first version charged both drivers |
 | **Server monitor**: CPU, memory, upload and driver pings, second by second, compared with an earlier race | When a race stutters, it shows whether the server, the PC or the internet is to blame |
-| **Network monitor**: Steam and Discord drops, and where the connection failed | Lobbies were closing and I needed to know if it was the game, the modem or the provider |
+| **Network monitor**: Steam and Discord drops, and where the connection failed | I was being dropped from races and needed to know if it was the game, the modem or the provider |
 | **Each screen is a separate program** | Updating or closing one of them never touches the race in progress |
 
 ## The screens, one by one

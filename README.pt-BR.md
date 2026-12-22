@@ -27,7 +27,7 @@ O Hub é um programa pequeno de Windows que abre o servidor dedicado e mostra as
 | **Expulsar por voz**: diga a frase, que você pode trocar, e o nome do piloto. [Alguns nicks precisam de treino](https://github.com/GabrielForchesatto/ams2-voice-kick/blob/main/README.pt-BR.md#nem-todo-nick-funciona-de-cara) | Quem organiza também está correndo e não pode largar o volante para abrir o menu do lobby |
 | **Pontos de incidente** cobrados só de quem causou a batida | O servidor avisa o contato, mas não diz quem causou. A minha primeira versão cobrava dos dois |
 | **Monitor do servidor**: processador, memória, envio de internet e ping dos pilotos, segundo a segundo, comparados com outra corrida | Quando a corrida trava, mostra se o problema é o servidor, o PC ou a internet |
-| **Monitor de rede**: quedas do Steam e do Discord, e onde a conexão falhou | Os lobbies caíam e eu precisava saber se era o jogo, o modem ou o provedor |
+| **Monitor de rede**: quedas do Steam e do Discord, e onde a conexão falhou | Eu caía das corridas e precisava saber se era o jogo, o modem ou o provedor |
 | **Cada tela é um programa separado** | Atualizar ou fechar um deles não mexe na corrida em andamento |
 
 ## As telas, uma a uma
