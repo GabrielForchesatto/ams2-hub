@@ -6,17 +6,15 @@ Um programa de Windows para quem hospeda um **servidor dedicado** de Automobilis
 
 > **É só para o servidor dedicado** (*Automobilista 2 - Dedicated Server*, na Steam), rodando no mesmo PC. Ele não tem nada para lobbies criados pelo menu do jogo e não inclui mods de carros.
 
-## O problema
+## Como começou
 
-Hospedar um servidor dedicado de Automobilista 2 exige editar o `server.cfg` na mão e deixar um console aberto. Em volta dele, cada necessidade tinha virado uma ferramenta minha separada: uma para gravar o servidor, uma para a rede, uma para expulsar por voz, uma para os resultados. Na noite da corrida, era coisa demais para lembrar de abrir.
+A noite de corrida começava comigo abrindo quatro programas: o console do servidor, o de voz, o gravador do servidor e o da rede. Numa dessas, o da rede ficou seis dias parado sem eu perceber. Fiz o Hub para ter que abrir um só.
 
-## A solução
+Um botão liga o servidor, e o que estiver marcado liga junto. A senha fica na mesma tela, porque trocá-la exigia abrir o `server.cfg` num editor de texto.
 
-Uma janela só para quem hospeda: ligou o servidor, liga junto o que tem que ligar.
+Por dentro, cada tela é um programa separado. Dá para trocar a de resultados no meio de uma corrida sem que ninguém caia. Se o próprio Hub fechar, o servidor continua ligado, e o Hub o reconhece quando reabre.
 
-## Como construí
-
-O Hub é um programa pequeno de Windows que abre o servidor dedicado e mostra as telas. Cada tela (resultados, voz, incidentes, monitores) é um programa separado por trás dele, então dá para atualizar ou fechar uma sem mexer na corrida em andamento. O servidor também roda à parte: se o Hub fecha, ele continua ligado, e o Hub o reconhece ao reabrir.
+Os resultados foram os últimos a se mudar para cá. Eles já foram uma página à parte, mas sem o servidor não há o que mostrar, então o lugar deles é este.
 
 ## O que ele faz
 

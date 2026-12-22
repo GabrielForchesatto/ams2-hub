@@ -6,17 +6,15 @@ One Windows program for whoever hosts an Automobilista 2 **dedicated server**: s
 
 > **It is only for the dedicated server** (*Automobilista 2 - Dedicated Server*, on Steam), running on the same PC. It has nothing for lobbies created from the game's menu, and it does not include car mods.
 
-## The problem
+## How it started
 
-Hosting an Automobilista 2 dedicated server means editing `server.cfg` by hand and keeping a console window open. Around it, each need had become a separate tool of mine: one to record the server, one for the network, one to kick by voice, one for the results. On race night, that was a lot of things to remember to open.
+Race night used to begin with me opening four programs: the server console, the voice kick, the server recorder and the network recorder. At one point the network one had been stopped for six days without my noticing. I made the Hub so that I only have to open one.
 
-## The solution
+One button turns the server on, and whatever is ticked goes on with it. The password is on the same screen, because changing it used to mean opening `server.cfg` in a text editor.
 
-One window for whoever hosts: turn the server on, and what should go with it goes on together.
+Inside, each screen is a separate program. I can replace the results screen in the middle of a race and nobody is dropped. If the Hub itself closes, the server stays on, and the Hub finds it again when it reopens.
 
-## How I built it
-
-The Hub is a small Windows program that starts the dedicated server and shows the screens. Each screen (results, voice, incidents, monitors) is a separate program behind it, so I can update or close one without touching the race in progress. The server also runs apart: if the Hub closes, it stays on, and the Hub finds it again when it reopens.
+Results were the last to move in. They used to be a page of their own, but without the server there is nothing to show, so they belong here.
 
 ## What it does
 
