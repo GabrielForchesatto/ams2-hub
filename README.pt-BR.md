@@ -6,11 +6,19 @@ Um programa de Windows para quem hospeda um **servidor dedicado** de Automobilis
 
 > **É só para o servidor dedicado** (*Automobilista 2 - Dedicated Server*, na Steam), rodando no mesmo PC. Ele não tem nada para lobbies criados pelo menu do jogo e não inclui mods de carros.
 
-![Tela do servidor](docs/img/servidor.png)
+## O problema
 
-*Todas as imagens usam os dados de [`exemplo`](exemplo), com pilotos inventados.*
+Hospedar um servidor dedicado de Automobilista 2 exige editar o `server.cfg` na mão e deixar um console aberto. Em volta dele, cada necessidade tinha virado uma ferramenta minha separada: uma para gravar o servidor, uma para a rede, uma para expulsar por voz, uma para os resultados. Na noite da corrida, era coisa demais para lembrar de abrir.
 
-## O que fiz e por quê
+## A solução
+
+Uma janela só para quem hospeda: ligou o servidor, liga junto o que tem que ligar.
+
+## Como construí
+
+O Hub é um programa pequeno de Windows que abre o servidor dedicado e mostra as telas. Cada tela (resultados, voz, incidentes, monitores) é um programa separado por trás dele, então dá para atualizar ou fechar uma sem mexer na corrida em andamento. O servidor também roda à parte: se o Hub fecha, ele continua ligado, e o Hub o reconhece ao reabrir.
+
+## O que ele faz
 
 | O quê | Por quê |
 |---|---|
@@ -22,13 +30,45 @@ Um programa de Windows para quem hospeda um **servidor dedicado** de Automobilis
 | **Monitor de rede**: quedas do Steam e do Discord, e onde a conexão falhou | Os lobbies caíam e eu precisava saber se era o jogo, o modem ou o provedor |
 | **Cada tela é um programa separado** | Atualizar ou fechar um deles não mexe na corrida em andamento |
 
-![Tela de resultados](docs/img/resultados.png)
+## As telas, uma a uma
 
-![Tela de incidentes](docs/img/incidentes.png)
+Todas usam os dados de [`exemplo`](exemplo), com pilotos inventados.
 
-![Monitor do servidor](docs/img/monitor.png)
+### Servidor
 
-![Monitor de rede](docs/img/rede.png)
+Um botão liga ou desliga o servidor. Abaixo dele ficam a senha para entrar e as chaves do que deve ligar junto. Aqui ele está ligado, com 9 de 24 pilotos.
+
+![Servidor ligado, senha e o que liga junto](docs/img/servidor.png)
+
+### Resultados
+
+O campeonato, preenchido pelas corridas do servidor: pontos, corridas, vitórias, pódios, poles e chegada média. As abas abrem cada corrida, cada piloto e cada pista.
+
+![Classificação do campeonato](docs/img/resultados.png)
+
+### Expulsar por voz
+
+Os pilotos do lobby e, ao lado de cada um, o que dizer para expulsar. O organizador fica protegido. O botão da direita grava a sua voz para os nomes difíceis.
+
+![Pilotos no lobby e como falar cada nome](docs/img/voz.png)
+
+### Incidentes
+
+Quem causou contatos e quem foi atingido. Trovão 77 causou sete e tem 17 pontos; quem só foi atingido tem zero. Neste modo, "Só anotar", o servidor registra e não pune ninguém.
+
+![Pontos de incidente por piloto](docs/img/incidentes.png)
+
+### Monitor do servidor
+
+A corrida travou por causa do servidor? Os gráficos mostram o processador e o envio de internet durante a corrida, e a tabela compara com outra. Aqui o servidor usou 11,6% de um núcleo, então não era ele.
+
+![Processador e envio durante uma corrida, comparados com outra](docs/img/monitor.png)
+
+### Monitor de rede
+
+Três quedas em três horas, cada uma com um suspeito diferente: o modem ou o provedor cortando conexões, a rede do provedor mais adiante, e a ligação entre o provedor e o modem.
+
+![Três quedas de conexão, cada uma com o seu suspeito](docs/img/rede.png)
 
 ## O que a Reiza poderia levar para o jogo base
 
@@ -68,11 +108,13 @@ Se o Windows bloquear o script: `powershell -ExecutionPolicy Bypass -File .\exem
 
 Eles vêm só para você, dentro do Hub. Em **Resultados › Ajustes** você escolhe quem pode ver:
 
-![Ajustes dos resultados](docs/img/resultados-ajustes.png)
-
 - **Só neste PC**: é o padrão.
 - **Aparelhos da minha rede**: celulares e TVs abrem uma página no navegador. Ela só mostra os resultados e não tem acesso ao servidor nem ao Hub.
 - **Site na internet**: depois de cada corrida, o Hub grava uma pasta com `index.html` e `dados.js`, sem SteamID. Envie essa pasta para qualquer hospedagem de site estático (GitHub Pages, Cloudflare Pages, Netlify, um servidor seu). Ninguém precisa expor o PC do servidor.
+
+Abaixo, a terceira opção está escolhida: o Hub pede a pasta e o título da página. Mais embaixo ficam os pontos de cada posição, da pole e da volta mais rápida.
+
+![Ajustes com a opção de site escolhida](docs/img/resultados-ajustes.png)
 
 Tudo fica no `resultados.json`, ao lado do programa. O Hub cria o arquivo quando você salva os ajustes; para editar à mão, faça com o Hub fechado.
 

@@ -6,11 +6,19 @@ One Windows program for whoever hosts an Automobilista 2 **dedicated server**: s
 
 > **It is only for the dedicated server** (*Automobilista 2 - Dedicated Server*, on Steam), running on the same PC. It has nothing for lobbies created from the game's menu, and it does not include car mods.
 
-![Server screen](docs/img/servidor.png)
+## The problem
 
-*All screenshots use the example data in [`exemplo`](exemplo), with invented drivers. The interface is in Brazilian Portuguese.*
+Hosting an Automobilista 2 dedicated server means editing `server.cfg` by hand and keeping a console window open. Around it, each need had become a separate tool of mine: one to record the server, one for the network, one to kick by voice, one for the results. On race night, that was a lot of things to remember to open.
 
-## What I built and why
+## The solution
+
+One window for whoever hosts: turn the server on, and what should go with it goes on together.
+
+## How I built it
+
+The Hub is a small Windows program that starts the dedicated server and shows the screens. Each screen (results, voice, incidents, monitors) is a separate program behind it, so I can update or close one without touching the race in progress. The server also runs apart: if the Hub closes, it stays on, and the Hub finds it again when it reopens.
+
+## What it does
 
 | What | Why |
 |---|---|
@@ -22,13 +30,45 @@ One Windows program for whoever hosts an Automobilista 2 **dedicated server**: s
 | **Network monitor**: Steam and Discord drops, and where the connection failed | Lobbies were closing and I needed to know if it was the game, the modem or the provider |
 | **Each screen is a separate program** | Updating or closing one of them never touches the race in progress |
 
-![Results screen](docs/img/resultados.png)
+## The screens, one by one
 
-![Incident screen](docs/img/incidentes.png)
+The interface is in Brazilian Portuguese. All screens use the example data in [`exemplo`](exemplo), with invented drivers.
 
-![Server monitor](docs/img/monitor.png)
+### Server (Servidor)
 
-![Network monitor](docs/img/rede.png)
+One button starts or stops the server. Below it, the password to join, and the switches for what should start together with the server. Here it is on, with 9 of 24 drivers.
+
+![Server on, password and what starts with it](docs/img/servidor.png)
+
+### Results (Resultados)
+
+The championship, filled in by the races on the server. From left to right: points, races, wins, podiums, poles and average finish. The tabs open each race, each driver and each track.
+
+![Championship standings](docs/img/resultados.png)
+
+### Voice kick (Expulsar por voz)
+
+The drivers in the lobby and, next to each one, what to say to kick them. The organiser is protected. The button on the right records your voice for difficult names.
+
+![Drivers in the lobby and how to say each name](docs/img/voz.png)
+
+### Incidents (Incidentes)
+
+Who caused contacts (Causou) and who was hit (Foi atingido). Trovão 77 caused seven and has 17 points; whoever was only hit has zero. In this mode, "Só anotar", the server only records and punishes nobody.
+
+![Incident points by driver](docs/img/incidentes.png)
+
+### Server monitor (Monitor do servidor)
+
+Did the race stutter because of the server? The graphs show the processor and the upload during the race, and the table compares it with another one. Here the server used 11.6% of one core, so it was not the problem.
+
+![Processor and upload during a race, compared with another one](docs/img/monitor.png)
+
+### Network monitor (Monitor de rede)
+
+Three drops in three hours, each with a different suspect: the modem or the provider cutting connections, the provider's network further on, and the link between the provider and the modem.
+
+![Three connection drops, each with its suspect](docs/img/rede.png)
 
 ## What Reiza could bring to the base game
 
@@ -68,11 +108,13 @@ If Windows blocks the script: `powershell -ExecutionPolicy Bypass -File .\exempl
 
 They come only for you, inside the Hub. In **Resultados › Ajustes** you choose who can see them:
 
-![Results settings](docs/img/resultados-ajustes.png)
-
 - **Só neste PC** (only this PC): the default.
 - **Aparelhos da minha rede** (devices on my network): phones and TVs open a page in the browser. It only shows results and has no access to the server or to the Hub.
 - **Site na internet** (website): after each race the Hub writes a folder with `index.html` and `dados.js`, without SteamIDs. Send that folder to any static hosting (GitHub Pages, Cloudflare Pages, Netlify, your own server). Nobody has to expose the server's PC.
+
+Below, the third option is chosen: the Hub asks for the folder and the page title. Further down are the points for each position, pole and fastest lap.
+
+![Settings with the website option chosen](docs/img/resultados-ajustes.png)
 
 Everything is in `resultados.json`, next to the program. The Hub creates it when you save the settings; if you edit it by hand, do it with the Hub closed.
 
