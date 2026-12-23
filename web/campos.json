@@ -1,0 +1,160 @@
+{
+ "opcoes": {
+  "climas": [[-934211870,"Limpo"],[296956818,"Poucas nuvens"],[888299130,"Nuvens médias"],[129238383,"Muitas nuvens"],[-1293634875,"Encoberto"],[270338437,"Chuva fraca"],[1461703858,"Chuva"],[-1592958063,"Tempestade"],[-2112363295,"Tempestade com raios"],[2067843977,"Neblina"],[-358600329,"Neblina com chuva"],[-754279862,"Neblina densa"],[-1604560069,"Neblina densa com chuva"],[-1299791789,"Névoa seca"],[1275961519,"Aleatório"]],
+  "pista": [[0,"Normal, evolui na sessão"],[-1183931915,"Sem borracha"],[368565426,"Pouca borracha"],[-1697720237,"Borracha média"],[1455398808,"Muita borracha"],[875514911,"Úmida"],[1349535451,"Molhada"]],
+  "registro": [["debug","Tudo, até detalhes técnicos"],["info","Informações, avisos e erros"],["warning","Avisos e erros"],["error","Só erros"]],
+  "horas": [[0,"0:00"],[1,"1:00"],[2,"2:00"],[3,"3:00"],[4,"4:00"],[5,"5:00"],[6,"6:00"],[7,"7:00"],[8,"8:00"],[9,"9:00"],[10,"10:00"],[11,"11:00"],[12,"12:00"],[13,"13:00"],[14,"14:00"],[15,"15:00"],[16,"16:00"],[17,"17:00"],[18,"18:00"],[19,"19:00"],[20,"20:00"],[21,"21:00"],[22,"22:00"],[23,"23:00"]]
+ },
+ "sessoes": [["Practice","Treino"],["Qualify","Classificação"],["Race","Corrida"]],
+ "abas": [
+  {"id": "sala", "nome": "Sala",
+   "grupos": [
+    {"t": "Na lista de servidores", "c": [
+     {"k":"name","n":"Nome do servidor","d":"Aparece na lista de servidores do jogo e vira o nome da sala.","t":"texto","max":64,"larga":1},
+     {"k":"allowEmptyJoin","n":"Aparecer na lista mesmo vazio","d":"Desligado, o servidor some da lista quando não há ninguém nele.","t":"sim","f":true},
+     {"k":"maxPlayerCount","n":"Limite de pilotos do servidor","d":"O jogo aceita até 32 por sala.","t":"num","min":1,"max":64,"f":64}]},
+    {"t": "Quem comanda a sala", "c": [
+     {"k":"controlGameSetup","n":"O servidor define a corrida","d":"Desligado, quem entra primeiro escolhe pista, carros e regras.","t":"sim","f":false},
+     {"k":"s.AutoAdvanceSession","n":"Avançar sozinho no fim de cada sessão","d":"Sai da tabela final sem esperar o anfitrião.","t":"01","f":0},
+     {"k":"f.16777216","n":"Esperar os pilotos ficarem prontos para a corrida","nc":"O servidor não explica quanto tempo ele espera.","nome":"WAIT_FOR_RACE_READY_INPUT","t":"flag"},
+     {"k":"f.33554432","n":"Vaga para diretor de prova","d":"Não ocupa vaga de piloto.","nome":"HAS_RACE_DIRECTOR","t":"flag"},
+     {"k":"f.67108864","n":"Vaga para transmissão","d":"Não ocupa vaga de piloto.","nome":"HAS_BROADCASTER","t":"flag"}]},
+    {"t": "Quem pode entrar", "c": [
+     {"k":"secure","n":"Recusar quem tem banimento VAC","d":"A Steam confere cada piloto que entra.","t":"sim","f":true},
+     {"k":"blackList","n":"Pilotos bloqueados","d":"Não conseguem entrar no servidor.","t":"pilotos"},
+     {"k":"whiteList","n":"Pilotos liberados","d":"Com alguém nesta lista, só ela entra, e os bloqueados deixam de valer.","t":"pilotos"},
+     {"k":"f.8388608","n":"Usar a reputação online do jogo","nome":"ONLINE_REPUTATION_ENABLED","t":"flag"},
+     {"k":"s.MinimumOnlineRank","n":"Reputação mínima","t":"op","o":[[0,"U"],[1,"F"],[2,"E"],[3,"D"],[4,"C"],[5,"B"],[6,"A"],[7,"S"]],"f":0},
+     {"k":"s.MinimumOnlineStrength","n":"Força mínima do piloto","d":"De 100 a 5000.","t":"num","min":100,"max":5000,"f":100}]}]},
+  {"id": "carros", "nome": "Pista e carros",
+   "grupos": [
+    {"c": [
+     {"k":"s.TrackId","n":"Pista","t":"pista"},
+     {"k":"s.ServerControlsTrack","n":"Impedir que o anfitrião troque a pista","t":"01","f":0}]},
+    {"t": "Carros", "c": [
+     {"k":"campo","n":"Carros que podem correr","t":"campo"},
+     {"k":"s.VehicleClassId","n":"Classe","nm":"Classe principal","t":"classe"},
+     {"k":"classes","n":"Outras classes","d":"Correm junto com a principal. Até 9.","t":"classes","k3":["s.MultiClassSlots","s.MultiClassSlot1","s.MultiClassSlot2","s.MultiClassSlot3","s.MultiClassSlot4","s.MultiClassSlot5","s.MultiClassSlot6","s.MultiClassSlot7","s.MultiClassSlot8","s.MultiClassSlot9"],"so":"multi"},
+     {"k":"s.ServerControlsVehicleClass","n":"Impedir carros de outra classe","d":"Vale com \"Uma classe\" ou \"Várias classes\" acima.","t":"01","f":0},
+     {"k":"s.VehicleModelId","n":"Carro","d":"Vale com \"Um carro\" acima.","t":"carro"},
+     {"k":"s.ServerControlsVehicle","n":"Impedir que troquem de carro","d":"Vale com \"Um carro\" acima.","t":"01","f":0}]},
+    {"t": "Grid", "c": [
+     {"k":"s.GridSize","n":"Carros no grid","d":"Pilotos e carros do computador, somados.","t":"num","min":1,"max":32},
+     {"k":"s.MaxPlayers","n":"Vagas para pilotos","d":"O que sobrar do grid pode ser completado pelo computador.","t":"num","min":1,"max":32},
+     {"k":"f.131072","n":"Completar o grid com carros do computador","nome":"FILL_SESSION_WITH_AI","t":"flag","f":true},
+     {"k":"s.OpponentDifficulty","n":"Dificuldade dos carros do computador","d":"De 0 a 100.","t":"num","min":0,"max":100},
+     {"k":"s.GridLayout","n":"Ordem do grid","nc":"O servidor não explica qual é a ordem normal nem o que muda quando há classificação.","t":"op","o":[[0,"Normal do jogo"],[1,"Pilotos na frente"],[2,"Pilotos no meio"],[3,"Pilotos atrás"],[4,"Sorteada"]],"f":0}]}]},
+  {"id": "sessoes", "nome": "Sessões",
+   "matriz": [
+    {"s":"Length","n":"Duração","t":"num","min":0,"max":32767,"f":[null,null,null]},
+    {"s":"DateHour","n":"Hora de início","t":"op","o":"horas","vazio":["A mesma da corrida",null,null],"f":[null,null,null]},
+    {"s":"DateProgression","n":"Velocidade do relógio","t":"op","o":[[0,"Parado"],[1,"Tempo real"],[2,"2 vezes"],[5,"5 vezes"],[10,"10 vezes"],[15,"15 vezes"],[20,"20 vezes"],[25,"25 vezes"],[30,"30 vezes"],[40,"40 vezes"],[50,"50 vezes"],[60,"60 vezes"]],"f":[0,0,0]},
+    {"s":"WeatherSlots","n":"Clima","t":"op","o":[[0,"Clima real"],[1,"1 fase"],[2,"2 fases"],[3,"3 fases"],[4,"4 fases"]],"f":[0,0,null]},
+    {"s":"WeatherSlot1","n":"1ª fase","t":"op","o":"climas","fase":1,"f":[null,null,null]},
+    {"s":"WeatherSlot2","n":"2ª fase","t":"op","o":"climas","fase":2,"f":[null,null,null]},
+    {"s":"WeatherSlot3","n":"3ª fase","t":"op","o":"climas","fase":3,"f":[null,null,null]},
+    {"s":"WeatherSlot4","n":"4ª fase","t":"op","o":"climas","fase":4,"f":[null,null,null]},
+    {"s":"WeatherProgression","n":"Velocidade do clima","t":"op","o":[[0,"Junto com a corrida"],[1,"Tempo real"],[2,"2 vezes"],[5,"5 vezes"],[10,"10 vezes"],[15,"15 vezes"],[20,"20 vezes"],[25,"25 vezes"],[30,"30 vezes"],[40,"40 vezes"],[50,"50 vezes"],[60,"60 vezes"]],"f":[0,0,0]},
+    {"s":"LiveTrackPreset","n":"Pista no começo","t":"op","o":"pista","f":[0,0,0]}],
+   "grupos": [
+    {"t": "Classificação", "c": [
+     {"k":"s.QualifyPrivateSession","n":"Pista particular","d":"Cada carro anda isolado na pista.","t":"op","o":[[0,"Não"],[1,"Sozinho"],[2,"Só com a mesma classe"]],"f":0},
+     {"k":"s.QualifyStintLimit","n":"Saídas dos boxes por piloto","t":"op","o":[[0,"Sem limite"],[1,"1 saída"],[2,"2 saídas"],[3,"3 saídas"],[4,"4 saídas"],[5,"5 saídas"],[6,"6 saídas"],[7,"7 saídas"],[8,"8 saídas"],[9,"9 saídas"],[10,"10 saídas"],[11,"11 saídas"],[12,"12 saídas"],[13,"13 saídas"],[14,"14 saídas"],[15,"15 saídas"]],"f":0},
+     {"k":"s.QualifyLapLimit","n":"Voltas por piloto","d":"Conta a volta de saída e a de retorno. Com limite de saídas, vale para cada saída.","t":"op","o":[[0,"Sem limite"],[3,"3 voltas"],[4,"4 voltas"],[5,"5 voltas"],[6,"6 voltas"],[7,"7 voltas"],[8,"8 voltas"],[9,"9 voltas"],[10,"10 voltas"],[11,"11 voltas"],[12,"12 voltas"],[13,"13 voltas"],[14,"14 voltas"],[15,"15 voltas"]],"f":0}]},
+    {"t": "Corrida", "c": [
+     {"k":"f.1048576","n":"Corrida contada em","nome":"TIMED_RACE","t":"seg","o":[[false,"Voltas"],[true,"Minutos"]],"f":false},
+     {"k":"s.RaceExtraLap","n":"Uma volta a mais depois do tempo","d":"Só para corrida em minutos.","t":"01","f":0},
+     {"k":"data","n":"Data da corrida","d":"Muda a posição do sol e a estação do ano.","t":"data","k3":["s.RaceDateDay","s.RaceDateMonth","s.RaceDateYear"]},
+     {"k":"s.RaceRollingStart","n":"Largada","t":"seg","o":[[0,"Parada"],[1,"Lançada"]],"f":0},
+     {"k":"s.RaceFormationLap","n":"Volta de apresentação","d":"Só com largada lançada.","t":"01","f":0},
+     {"k":"s.ManualRollingStarts","n":"O anfitrião conduz a largada lançada","nc":"O servidor não explica como funciona na pista.","t":"01","f":0},
+     {"k":"s.RaceMandatoryPitStops","n":"Parada obrigatória","t":"01","f":0},
+     {"k":"s.RaceMandatoryPitStopsMinTyres","n":"Pneus a trocar na parada obrigatória","t":"op","o":[[0,"Nenhum"],[1,"1 pneu"],[2,"2 pneus"],[3,"3 pneus"],[4,"4 pneus"]],"f":0},
+     {"k":"s.RaceMandatoryPitStopsSwitchCompound","n":"Trocar o tipo de pneu na parada obrigatória","d":"O outro composto também precisa ser de pista seca.","t":"01","f":0},
+     {"k":"s.FullCourseYellows","n":"Bandeira amarela em toda a pista","t":"01","f":0},
+     {"k":"s.RaceScheduledFullCourseYellow","n":"Bandeira amarela garantida","d":"A corrida tem pelo menos uma.","nc":"O servidor não explica de que são os 25%, 50% e 75%.","t":"op","o":[[0,"Não"],[1,"25%"],[2,"50%"],[3,"75%"],[4,"Aleatória"]],"f":0},
+     {"k":"f.2147483648","n":"Volta de desaceleração no fim","nc":"O servidor não explica esta opção; a descrição veio do nome dela.","nome":"COOLDOWNLAP","t":"flag"}]}]},
+  {"id": "regras", "nome": "Regras",
+   "grupos": [
+    {"t": "Danos", "c": [
+     {"k":"s.DamageType","n":"Danos no carro","t":"op","o":[[0,"Desligados"],[1,"Só visuais"],[2,"Afetam o desempenho"],[3,"Completos"]]},
+     {"k":"s.DamageScale","n":"Facilidade de quebrar","t":"op","o":[[0,"Baixa"],[1,"Média"],[2,"Alta"],[3,"Máxima"]],"f":0},
+     {"k":"s.DamageRandomFailures","n":"Falhas mecânicas aleatórias","t":"op","o":[[0,"Desligadas"],[1,"Normais"],[2,"Na proporção da corrida"],[3,"2 vezes"],[4,"3 vezes"],[5,"4 vezes"],[6,"5 vezes"],[7,"10 vezes"]],"f":0},
+     {"k":"f.262144","n":"Permitir falhas mecânicas","nc":"O servidor não explica a diferença para o campo de cima.","nome":"MECHANICAL_FAILURES","t":"flag"}]},
+    {"t": "Pneus e combustível", "c": [
+     {"k":"s.TireWearType","n":"Desgaste dos pneus","t":"op","o":[[8,"Desligado"],[6,"Normal"],[5,"2 vezes"],[4,"3 vezes"],[3,"4 vezes"],[2,"5 vezes"]]},
+     {"k":"s.FuelUsageType","n":"Consumo de combustível","t":"op","o":[[2,"Desligado"],[0,"Normal"],[6,"2 vezes"],[5,"3 vezes"],[4,"4 vezes"],[3,"5 vezes"]]},
+     {"k":"s.DisablePitstopRefuelling","n":"Proibir reabastecimento nos boxes","t":"01","f":0}]},
+    {"t": "Punições", "c": [
+     {"k":"s.PenaltiesType","n":"Punições do jogo","t":"op","o":[[0,"Desligadas"],[1,"Completas"]]},
+     {"k":"s.AllowedCutsBeforePenalty","n":"Cortes de pista antes da punição","d":"De 1 a 50. Zero desliga a punição por corte.","t":"num","min":0,"max":50,"f":0},
+     {"k":"s.DriveThroughPenalty","n":"Punir com passagem pelos boxes","d":"Desligado, a punição por corte é em tempo.","t":"01","f":0},
+     {"k":"s.PitWhiteLinePenalty","n":"Punir quem pisa na linha branca na saída dos boxes","t":"01","f":0},
+     {"k":"f.1073741824","n":"Proteção contra batidas de propósito","nc":"O servidor não explica em que casos ela age.","nome":"ANTI_GRIEFING_COLLISIONS","t":"flag"},
+     {"k":"f.8192","n":"Atravessar objetos fora da pista","d":"Os carros não batem neles.","nome":"DISABLE_TRACKSIDE_OBJECT_COLLISIONS","t":"flag"}]},
+    {"t": "Boxes", "c": [
+     {"k":"s.PitSpeedLimit","n":"Limite de velocidade nos boxes","d":"De 40 a 200, de 5 em 5. Zero usa o limite da pista.","t":"num","min":0,"max":200,"passo":5,"minimo":40,"un":"km/h","f":0},
+     {"k":"f.134217728","n":"Limitador de velocidade nos boxes","nome":"PIT_SPEED_LIMITER","t":"flag"},
+     {"k":"s.ManualPitStops","n":"Quem dirige nos boxes","t":"seg","o":[[0,"O jogo"],[1,"O piloto"]],"f":0},
+     {"k":"f.268435456","n":"Permitir erros da equipe nos boxes","nome":"PIT_STOP_ERRORS_ALLOWED","t":"flag"}]},
+    {"t": "Ajudas ao piloto", "c": [
+     {"k":"f.32","n":"Permitir ABS","nome":"ABS_ALLOWED","t":"flag","f":true},
+     {"k":"f.128","n":"Permitir controle de tração","nome":"TCS_ALLOWED","t":"flag","f":true},
+     {"k":"f.64","n":"Permitir controle de estabilidade","nome":"SC_ALLOWED","t":"flag","f":true},
+     {"k":"f.16","n":"Só as ajudas que o carro tem de verdade","nome":"FORCE_REALISTIC_DRIVING_AIDS","t":"flag"},
+     {"k":"f.256","n":"Câmbio manual obrigatório","nome":"FORCE_MANUAL","t":"flag"},
+     {"k":"f.536870912","n":"Esconder a linha de traçado","nome":"DISABLE_DRIVING_LINE","t":"flag"},
+     {"k":"f.524288","n":"Motor ligado sozinho","nome":"AUTO_START_ENGINE","t":"flag","f":true},
+     {"k":"f.8","n":"Permitir acerto próprio do carro","nome":"ALLOW_CUSTOM_VEHICLE_SETUP","t":"flag","f":true},
+     {"k":"f.2097152","n":"Permitir recolocar o carro na pista","nome":"ALLOW_VEHICLE_RESET","t":"flag"},
+     {"k":"s.AllowedViews","n":"Câmeras","t":"seg","o":[[0,"Todas"],[2,"Só do capacete"]]}]}]},
+  {"id": "lastro", "nome": "Lastro",
+   "grupos": [
+    {"t": "Lastro", "c": [
+     {"k":"ballastFile","n":"Lastro","d":"Peso extra por piloto, a partir de 0 kg.","t":"bop","un":"kg","f":"driver_ballast.json"}]},
+    {"t": "Potência", "c": [
+     {"k":"powerScalarFile","n":"Potência","d":"De 0,9 a 1,1. Acima de 1, o carro fica mais forte.","t":"bop","un":"","f":"driver_power_scalar.json"}]},
+    {"t": "Arrasto", "c": [
+     {"k":"dragScalarFile","n":"Arrasto","d":"De 0,9 a 1,1. Acima de 1, o carro perde velocidade na reta.","t":"bop","un":"","f":"driver_drag_scalar.json"}]}]},
+  {"id": "rede", "nome": "Rede",
+   "grupos": [
+    {"t": "Portas", "d": "As três precisam estar abertas no roteador.", "c": [
+     {"k":"hostPort","n":"Porta do jogo","t":"num","min":1,"max":65535,"f":27015},
+     {"k":"queryPort","n":"Porta da lista de servidores","t":"num","min":1,"max":65535,"f":27016},
+     {"k":"steamPort","n":"Porta da Steam","t":"num","min":1,"max":65535,"f":8766}]},
+    {"t": "Conexão", "c": [
+     {"k":"sleepActive","n":"Intervalo de atualização com sala aberta","d":"Menor atualiza mais vezes por segundo e usa mais o processador.","t":"num","min":1,"max":1000,"un":"ms","f":10},
+     {"k":"sleepWaiting","n":"Intervalo de atualização sem ninguém","t":"num","min":1,"max":1000,"un":"ms","f":50},
+     {"k":"bindIP","n":"Endereço de rede do servidor (opcional)","d":"Vazio usa todas as placas de rede do PC.","t":"texto","f":""},
+     {"k":"sportsPlay","n":"Rede local, sem a Steam","d":"Para evento sem internet. Cada piloto precisa abrir o jogo com -sportsplay e o endereço do servidor.","t":"sim","f":false}]},
+    {"t": "Registro do servidor", "c": [
+     {"k":"logLevel","n":"O que anotar","t":"op","o":"registro","f":"info"},
+     {"k":"eventsLogSize","n":"Acontecimentos guardados","d":"Voltas, batidas e chat. Ao passar do limite, os mais antigos saem.","t":"num","min":0,"max":1000000,"f":10000}]}]},
+  {"id": "api", "nome": "API HTTP",
+   "grupos": [
+    {"t": "Acesso", "d": "Mostra a sessão ao vivo e controla o servidor pelo navegador ou por outros programas.", "c": [
+     {"k":"enableHttpApi","n":"API ligada","t":"sim","f":false},
+     {"k":"httpApiInterface","n":"Quem alcança a API","t":"iface","f":"127.0.0.1"},
+     {"k":"httpApiPort","n":"Porta","t":"num","min":1,"max":65535,"f":9000}]},
+    {"t": "Usuários e grupos", "c": [
+     {"k":"httpApiUsers","n":"Usuários","t":"usuarios"},
+     {"k":"httpApiGroups","n":"Grupos","t":"usuarios"}]},
+    {"t": "Permissões", "c": [
+     {"k":"httpApiAccessFilters","n":"Quem entra em cada nível","d":"Vale a primeira regra que combinar, de cima para baixo.","t":"filtros"},
+     {"k":"httpApiAccessLevels","n":"Nível de cada endereço","d":"Quem não está na lista segue o servidor: ajuda, versão e listas são public; situação da sessão e registro são private; o que muda algo é admin.","t":"niveis"}]},
+    {"t": "Outros", "c": [
+     {"k":"httpApiExtraHeaders","n":"Cabeçalhos extras nas respostas","t":"pares"},
+     {"k":"httpApiLogLevel","n":"O que anotar da API","t":"op","o":"registro","f":"warning"},
+     {"k":"staticWebFiles","n":"Pasta da página do servidor","t":"texto","f":"web_files"}]}]},
+  {"id": "addons", "nome": "Addons",
+   "grupos": [
+    {"t": "Addons em Lua", "c": [
+     {"k":"enableLuaApi","n":"Addons ligados","d":"Desligado, Expulsar por voz, Incidentes e Resultados param de funcionar.","t":"sim","f":true},
+     {"k":"luaApiAddons","n":"Addons que o servidor carrega","t":"addons"},
+     {"k":"luaAllowedLibraries","n":"Bibliotecas que os addons podem usar","t":"addons"}]},
+    {"t": "Pastas", "c": [
+     {"k":"luaAddonRoot","n":"Pasta dos addons","t":"texto","f":"lua"},
+     {"k":"luaConfigRoot","n":"Pasta dos ajustes dos addons","t":"texto","f":"lua/config"},
+     {"k":"luaOutputRoot","n":"Pasta do que os addons gravam","t":"texto","f":"lua/output"}]}]}
+ ]
+}

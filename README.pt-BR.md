@@ -2,19 +2,20 @@
 
 [English](README.md) · Parte de [Ideias de AMS2 para a Reiza](https://github.com/GabrielForchesatto/ams2-ideas-for-reiza/blob/main/README.pt-BR.md)
 
-Um programa de Windows para quem hospeda um **servidor dedicado** de Automobilista 2: ligar e desligar, acompanhar o campeonato, expulsar por voz, contar incidentes e monitorar o servidor e a rede.
+Um programa de Windows para quem hospeda um **servidor dedicado** de Automobilista 2: ligar e desligar, configurar, acompanhar o campeonato, expulsar por voz, contar incidentes e monitorar o servidor e a rede.
 
 > **É só para o servidor dedicado** (*Automobilista 2 - Dedicated Server*, na Steam), rodando no mesmo PC. Ele não tem nada para lobbies criados pelo menu do jogo e não inclui mods de carros.
 
 ## O que resolve
 
-O servidor dedicado é operado por um arquivo de texto e um console. O Hub reúne essa operação em uma janela, junto com resultados, expulsão por voz, incidentes e monitores.
+O servidor dedicado é operado por um arquivo de texto e um console. O Hub reúne essa operação em uma janela, com todas as opções em abas, junto com resultados, expulsão por voz, incidentes e monitores.
 
 ## Recursos
 
 | Recurso | Descrição |
 |---|---|
 | **Servidor** | Liga, desliga e define a senha de entrada. Expulsar por voz e os monitores podem ligar junto |
+| **Configuração** | Todos os campos do `server.cfg` em abas, com nome em português, busca, conferência dos valores e uma cópia antes de cada mudança |
 | **Resultados** | Classificação, corridas, pilotos e recordes por pista, preenchidos pelo servidor |
 | **Expulsar por voz** | Frase configurável seguida do nome do piloto. [Alguns nicks precisam de treino](https://github.com/GabrielForchesatto/ams2-voice-kick/blob/main/README.pt-BR.md#nem-todo-nick-funciona-de-cara) |
 | **Incidentes** | Pontos cobrados só de quem causou a batida |
@@ -31,6 +32,12 @@ Todas usam os dados de [`exemplo`](exemplo), com pilotos inventados.
 Um botão liga ou desliga o servidor. Abaixo dele ficam a senha para entrar e as chaves do que deve ligar junto. Aqui ele está ligado, com 9 de 24 pilotos.
 
 ![Servidor ligado, senha e o que liga junto](docs/img/servidor.png)
+
+### Configuração do servidor
+
+As abas ao lado de Ligar mudam o `server.cfg` sem abrir o arquivo: sala, pista e carros, sessões, regras, lastro, rede, API HTTP e addons. Pistas, classes e carros são escolhidos pelo nome, e o número de `Flags` vira opções separadas. Só o valor mudado é trocado no arquivo; comentários, ordem e opções que o Hub não conhece ficam como estavam. Abaixo, a aba Sessões com duas mudanças ainda não salvas, listadas na barra.
+
+![Aba Sessões, com treino, classificação e corrida lado a lado](docs/img/configuracao.png)
 
 ### Resultados
 
@@ -74,8 +81,8 @@ Lista das quedas, com o que ainda respondia e o trecho provável da falha. No ex
 
 Em [Releases](https://github.com/GabrielForchesatto/ams2-hub/releases/latest):
 
-- `AMS2Hub-1.1.zip`: pronto para usar, com o modelo de voz. É o recomendado.
-- `AMS2Hub-1.1-exe.zip`: só os programas, as telas deles e os addons, sem o modelo de voz. Funciona tudo, menos expulsar por voz.
+- `AMS2Hub-1.2.zip`: pronto para usar, com o modelo de voz. É o recomendado.
+- `AMS2Hub-1.2-exe.zip`: só os programas, as telas deles e os addons, sem o modelo de voz. Funciona tudo, menos expulsar por voz.
 - `Source code (zip)`: o projeto inteiro.
 
 Windows 10 ou 11. Os programas não têm assinatura digital, então o SmartScreen pode avisar na primeira vez: **Mais informações › Executar assim mesmo**.
@@ -94,7 +101,14 @@ Se o Windows bloquear o script: `powershell -ExecutionPolicy Bypass -File .\exem
 
 1. Instale o **Automobilista 2 - Dedicated Server** pela Steam (Biblioteca › Ferramentas) e crie o seu `server.cfg`.
 2. Abra o `AMS2Hub.exe`. Ele procura o servidor na pasta padrão da Steam; para outra pasta, abra com `--servidor "<pasta>"`.
-3. Para a voz e os incidentes, copie as duas pastas de `lua` para a pasta `lua` do servidor. As telas de resultados e de incidentes têm um botão para ativar o addon delas (o `sms_stats`, dos resultados, já vem com o servidor); para a voz, inclua `"voz_expulsar"` em `luaApiAddons`, no `server.cfg`, com `enableLuaApi : true`. A frase da voz fica no `voz\config.ini`, em `ativacao` e `verbos`.
+3. Para a voz e os incidentes, copie as duas pastas de `lua` para a pasta `lua` do servidor. Depois, em **Servidor › Addons**, ligue os que for usar (o `sms_stats`, dos resultados, já vem com o servidor). A frase da voz fica no `voz\config.ini`, em `ativacao` e `verbos`.
+
+## Configuração: salvar e voltar atrás
+
+- O servidor só lê a configuração quando é iniciado. Se ele estiver ligado, a tela avisa que falta parar e iniciar.
+- Antes de cada mudança, o Hub guarda uma cópia em `dados\configuracao`. Para voltar, use **Desfazer** logo depois de salvar ou, na aba Ligar, **Cópias da configuração**. A senha para entrar não volta junto.
+- **As cópias têm as senhas do servidor. Não envie essa pasta a ninguém.**
+- Pistas, classes e carros vêm do servidor de 19/12/2026. Para atualizar, siga o começo de [`src/hub/listas.js`](src/hub/listas.js).
 
 ## Resultados: no seu PC, na sua rede ou num site
 
@@ -135,6 +149,7 @@ Para a voz, copie a pasta `voz` do zip da Release, ou baixe a [biblioteca Vosk](
 ## Bom saber
 
 - Ligar e desligar o servidor dedicado de verdade funcionou num teste curto. Falta uma noite de corrida inteira com o hub; os programas avulsos de voz e de monitoramento já foram usados em corridas.
+- A leitura e a gravação da configuração passam em 194 testes com arquivos inventados (`src\hub\teste\rodar.ps1`), e o servidor dedicado leu sem erro um arquivo salvo pelo Hub. O efeito de cada opção dentro do jogo não foi testado; onde o servidor não explica uma opção, a tela diz.
 - O hub responde só neste PC (`localhost`), e a página de resultados só sai dele se você escolher. O reconhecimento de voz funciona sem internet.
 - A tela de resultados foi conferida com 451 corridas de um servidor real, contra a versão anterior do painel. As diferenças de pontos ficaram quase todas em pilotos que caíram e voltaram, contados duas vezes na versão anterior.
 - Carros e pistas que não estão na lista incluída aparecem pelo número. Um `carros.json` ou `pistas.json` mais novo em `dados\resultados` completa os nomes.

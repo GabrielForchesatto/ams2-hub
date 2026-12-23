@@ -2,19 +2,20 @@
 
 [Português](README.pt-BR.md) · Part of [AMS2 ideas for Reiza](https://github.com/GabrielForchesatto/ams2-ideas-for-reiza)
 
-One Windows program for whoever hosts an Automobilista 2 **dedicated server**: start and stop it, follow the championship, kick by voice, count incidents, and monitor the server and the network.
+One Windows program for whoever hosts an Automobilista 2 **dedicated server**: start and stop it, configure it, follow the championship, kick by voice, count incidents, and monitor the server and the network.
 
 > **It is only for the dedicated server** (*Automobilista 2 - Dedicated Server*, on Steam), running on the same PC. It has nothing for lobbies created from the game's menu, and it does not include car mods.
 
 ## What it solves
 
-The dedicated server is run through a text file and a console. The Hub brings that into one window, together with results, voice kick, incidents and monitors.
+The dedicated server is run through a text file and a console. The Hub brings that into one window, with every option in tabs, together with results, voice kick, incidents and monitors.
 
 ## Features
 
 | Feature | Description |
 |---|---|
 | **Server** | Starts, stops and sets the join password. Voice kick and the monitors can start with it |
+| **Configuration** | Every `server.cfg` field in tabs, with a plain name, search, value checks and a copy before each change |
 | **Results** | Standings, races, drivers and track records, filled in by the server |
 | **Voice kick** | Configurable phrase followed by the driver's name. [Some nicknames need training](https://github.com/GabrielForchesatto/ams2-voice-kick#not-every-nickname-works-right-away) |
 | **Incidents** | Points charged only to whoever caused the crash |
@@ -31,6 +32,12 @@ The interface is in Brazilian Portuguese. All screens use the example data in [`
 One button starts or stops the server. Below it, the password to join, and the switches for what should start together with the server. Here it is on, with 9 of 24 drivers.
 
 ![Server on, password and what starts with it](docs/img/servidor.png)
+
+### Server configuration (Configuração do servidor)
+
+The tabs next to Ligar change `server.cfg` without opening the file: room, track and cars, sessions, rules, ballast, network, HTTP API and addons. Tracks, classes and cars are picked by name, and the `Flags` number becomes separate options. Only the changed value is replaced in the file; comments, order and options the Hub does not know stay as they were. Below, the Sessões (sessions) tab with practice, qualifying and race side by side, and two changes not saved yet, listed in the bar.
+
+![Sessions tab, with practice, qualifying and race side by side](docs/img/configuracao.png)
 
 ### Results (Resultados)
 
@@ -74,8 +81,8 @@ List of drops, with what was still answering and the likely point of failure. Th
 
 In [Releases](https://github.com/GabrielForchesatto/ams2-hub/releases/latest):
 
-- `AMS2Hub-1.1.zip`: ready to use, with the speech model. Recommended.
-- `AMS2Hub-1.1-exe.zip`: only the programs, their screens and the addons, without the speech model. Everything works except voice kick.
+- `AMS2Hub-1.2.zip`: ready to use, with the speech model. Recommended.
+- `AMS2Hub-1.2-exe.zip`: only the programs, their screens and the addons, without the speech model. Everything works except voice kick.
 - `Source code (zip)`: the whole project.
 
 Windows 10 or 11. The programs are not signed, so SmartScreen may warn on first run: **More info › Run anyway**.
@@ -94,7 +101,14 @@ If Windows blocks the script: `powershell -ExecutionPolicy Bypass -File .\exempl
 
 1. Install **Automobilista 2 - Dedicated Server** from Steam (Library › Tools) and create your `server.cfg`.
 2. Open `AMS2Hub.exe`. It looks for the server in the default Steam folder; for another folder, start it with `--servidor "<folder>"`.
-3. For voice kick and incidents, copy the two folders in `lua` to the server's `lua` folder. The results and incident screens have a button to turn their addon on (`sms_stats`, for results, already comes with the server); for voice, add `"voz_expulsar"` to `luaApiAddons` in `server.cfg`, with `enableLuaApi : true`. The voice phrase is in `voz\config.ini`, in `ativacao` and `verbos`.
+3. For voice kick and incidents, copy the two folders in `lua` to the server's `lua` folder. Then, in **Servidor › Addons**, turn on the ones you will use (`sms_stats`, for results, already comes with the server). The voice phrase is in `voz\config.ini`, in `ativacao` and `verbos`.
+
+## Configuration: saving and going back
+
+- The server only reads the configuration when it starts. If it is running, the screen says it still has to be stopped and started.
+- Before each change, the Hub keeps a copy in `dados\configuracao`. To go back, use **Desfazer** (undo) right after saving or, in the Ligar tab, **Cópias da configuração** (configuration copies). The join password does not go back with it.
+- **The copies contain the server's passwords. Do not send that folder to anyone.**
+- Tracks, classes and cars come from the server of 2026-12-19. To update them, follow the top of [`src/hub/listas.js`](src/hub/listas.js).
 
 ## Results: on your PC, on your network or on a website
 
@@ -135,6 +149,7 @@ For voice kick, copy the `voz` folder from the Release zip, or get the [Vosk lib
 ## Good to know
 
 - Starting and stopping the real dedicated server worked in a short test. A full race night with the hub is still pending; the separate voice and monitor programs have already been used in races.
+- Reading and writing the configuration passes 194 tests with invented files (`src\hub\teste\rodar.ps1`), and the dedicated server read a file saved by the Hub without errors. The effect of each option inside the game was not tested; where the server does not explain an option, the screen says so.
 - The hub answers only on this PC (`localhost`), and the results page only leaves it if you choose so. Speech recognition runs offline.
 - The results screen was checked with 451 races of a real server, against the previous version of the dashboard. Almost all differences in points were drivers who had dropped and come back, whom the previous version counted twice.
 - Cars and tracks that are not in the included list appear by number. A newer `carros.json` or `pistas.json` in `dados\resultados` completes the names.

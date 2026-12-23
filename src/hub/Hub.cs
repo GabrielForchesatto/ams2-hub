@@ -25,7 +25,7 @@ class Hub : ApplicationContext
 {
     readonly string raiz, chave, url, arqJunto; readonly int porta; readonly byte[] icone; readonly Control sync = new Control();
     readonly HttpListener http = new HttpListener(); readonly NotifyIcon bandeja; readonly System.Windows.Forms.Timer relogio;
-    readonly Dedicado dedicado; readonly Dictionary<string, Filho> apps = new Dictionary<string, Filho>(); readonly object travaServ = new object(), travaItens = new object();
+    readonly Dedicado dedicado; readonly Configuracao config; readonly Dictionary<string, Filho> apps = new Dictionary<string, Filho>(); readonly object travaServ = new object(), travaItens = new object();
     Junto junto = new Junto(); volatile string erroItens = "", situacao = "desligado"; DateTime visita; volatile bool saindo;
 
     public Hub(string pastaDoHub, int portaDoHub, string pastaServidor, string exeServidor, string[] a)
@@ -39,6 +39,8 @@ class Hub : ApplicationContext
         string partes = Comum.Arg(a, "--partes") ?? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "partes");
         Poe("voz", "O Expulsar por voz", "Voz", 2, partes, args); Poe("monitor", "O Monitor do servidor", "MonitorServidor", 3, partes, args); Poe("rede", "O Monitor de rede", "MonitorRede", 4, partes, args); Poe("incidentes", "O app Incidentes", "Incidentes", 5, partes, args); Poe("resultados", "O app Resultados", "Resultados", 6, partes, args);
         dedicado = new Dedicado(pastaServidor, exeServidor, Path.Combine(raiz, @"dados\registros")); dedicado.Fechou = delegate { NoFundo(Desligou); }; if (a.Contains("--continua")) dedicado.Tick(); dedicado.Achou = delegate { NoFundo(LigaJunto); }; // --continua: o hub foi trocado, e o que estava desligado fica desligado
+
+        config = new Configuracao(pastaServidor, raiz, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web"));
 
         ContextMenuStrip menu = new ContextMenuStrip(); menu.Items.Add("Abrir AMS2 Hub", null, delegate { Abre(); }); menu.Items.Add(new ToolStripSeparator()); menu.Items.Add("Sair", null, delegate { Sai(); });
         bandeja = new NotifyIcon(); bandeja.Icon = new Icon(new MemoryStream(icone), 16, 16); bandeja.Text = "AMS2 Hub"; bandeja.ContextMenuStrip = menu; bandeja.Visible = true; bandeja.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) Abre(); };
@@ -121,19 +123,20 @@ class Hub : ApplicationContext
     string Pagina()
     {
         string web = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web"), t = File.ReadAllText(Path.Combine(web, "hub.html"), Encoding.UTF8), telas = "", scripts = "";
-        foreach (string k in new[] { "resultados", "voz", "incidentes", "monitor", "rede" })
+        foreach (string k in new[] { "configuracao", "resultados", "voz", "incidentes", "monitor", "rede" })
         {
             string a = Path.Combine(web, k + ".html"); if (!File.Exists(a)) continue; string f = File.ReadAllText(a, Encoding.UTF8); int i = f.IndexOf("<script>", StringComparison.Ordinal);
             telas += i < 0 ? f : f.Substring(0, i); if (i >= 0) scripts += f.Substring(i);
         }
         string res = Path.Combine(web, "resultados.js"); if (File.Exists(res)) scripts = scripts.Replace("/*resultados.js*/", File.ReadAllText(res, Encoding.UTF8)); // o mesmo código vai para a página da rede e do site
+        foreach (string j in new[] { "campos.json", "listas.json" }) { string a = Path.Combine(web, j); if (File.Exists(a)) scripts = scripts.Replace("/*" + j + "*/null", File.ReadAllText(a, Encoding.UTF8)); }
         return t.Replace("<!--telas-->", telas).Replace("<!--scripts-->", scripts).Replace("%CHAVE%", chave).Replace("%VERSAO%", Versao());
     }
     /// <summary>Muda quando uma tela é trocada, para a janela aberta oferecer o recarregar.</summary>
     string Versao()
     {
         string b = AppDomain.CurrentDomain.BaseDirectory; long n = 0;
-        foreach (string a in Directory.GetFiles(Path.Combine(b, "web")).Where(x => x.EndsWith(".html") || x.EndsWith(".js"))) n = Math.Max(n, File.GetLastWriteTimeUtc(a).Ticks);
+        foreach (string a in Directory.GetFiles(Path.Combine(b, "web")).Where(x => x.EndsWith(".html") || x.EndsWith(".js") || x.EndsWith(".json"))) n = Math.Max(n, File.GetLastWriteTimeUtc(a).Ticks);
         return n.ToString();
     }
 
@@ -157,7 +160,16 @@ class Hub : ApplicationContext
         if (p == "estado") return Estado();
         if (p == "senha") return new { senha = dedicado.Instalado ? dedicado.Senha() : "" };
         if (p == "registro") return new { texto = dedicado.LeRegistro() };
+        if (p == "config") return config.Tela();
         throw new Aviso("Não encontrado.");
+    }
+
+    /// <summary>Os Resultados preparam o addon deles ao ativar (menos sessões no arquivo do servidor). Ligado pela aba Addons, vale o mesmo.</summary>
+    object SalvaConfig(Dictionary<string, object> d)
+    {
+        bool antes = config.Ligado("sms_stats"); Dictionary<string, object> r = config.Grava(d);
+        if (!antes && config.Ligado("sms_stats")) try { apps["resultados"].Garante(); apps["resultados"].Pede("/ativar", "{\"on\":true}", 30000); } catch (Exception x) { r["aviso"] = "Os Resultados não prepararam a gravação: " + x.Message; }
+        return r;
     }
 
     object Faz(string p, Dictionary<string, object> d)
@@ -170,6 +182,10 @@ class Hub : ApplicationContext
             File.WriteAllText(arqJunto, new JavaScriptSerializer().Serialize(junto));
         }
         else if (p == "item") { Filho f; if (!apps.TryGetValue(Comum.S(d, "item") ?? "", out f)) throw new Aviso("Não encontrado."); f.Muda(Comum.B(d, "on")); erroItens = ""; }
+        else if (p == "config-salvar") return SalvaConfig(d);
+        else if (p == "config-comparar") return config.Compara(Comum.S(d, "id"));
+        else if (p == "config-voltar") return config.Volta(Comum.S(d, "id"));
+        else if (p == "config-senha") return new { senha = config.SenhaApi(Comum.S(d, "usuario")) };
         else if (p == "fechar") NoFundo(delegate { Thread.Sleep(300); sync.Invoke((Action)Encerra); }); // só o hub, para trocar de versão
         else throw new Aviso("Não encontrado.");
         return Comum.Ok;
@@ -188,7 +204,7 @@ class Hub : ApplicationContext
         return new
         {
             versao = Versao(),
-            servidor = new { estado = dedicado.Estado, erro = dedicado.Erro.Length > 0 ? dedicado.Erro : dedicado.Instalado ? "" : "Não achei o servidor dedicado neste PC.", instalado = dedicado.Instalado, nome = Cfg("name"), segundos = on ? (int)(DateTime.Now - dedicado.Desde).TotalSeconds : 0, pilotos = on ? dedicado.Pilotos() : -1, vagas = Cfg("maxPlayerCount") },
+            servidor = new { estado = dedicado.Estado, erro = dedicado.Erro.Length > 0 ? dedicado.Erro : dedicado.Instalado ? "" : "Não achei o servidor dedicado neste PC.", instalado = dedicado.Instalado, nome = Cfg("name"), segundos = on ? (int)(DateTime.Now - dedicado.Desde).TotalSeconds : 0, pilotos = on ? dedicado.Pilotos() : -1, vagas = Cfg("maxPlayerCount"), reiniciar = on && config.FaltaReiniciar(dedicado.Desde), config = dedicado.Instalado ? File.GetLastWriteTimeUtc(Path.Combine(dedicado.Pasta, "server.cfg")).Ticks.ToString() : "" },
             junto = junto, erroItens = erroItens,
             itens = new { voz = Item("voz"), monitor = Item("monitor"), rede = Item("rede"), incidentes = Item("incidentes"), resultados = Item("resultados") }
         };

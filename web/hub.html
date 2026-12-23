@@ -40,12 +40,17 @@ dialog{background:var(--card);color:var(--fg);border:1px solid var(--borda);bord
 <button data-ir="rede"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.8a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 20h.01"/></svg><span>Monitor de rede<small id="n-rede"></small></span></button>
 </nav>
 <main>
-<section id="servidor"><header><h1>Servidor</h1></header>
-<div class="cx"><div class="lin"><div><p class="sit" id="sit" aria-live="polite"></p><p class="dim" id="sub"></p></div><button id="btServ" class="p">Iniciar servidor</button></div>
+<section id="servidor"><header><h1>Servidor</h1><label id="c-busca" hidden>Procurar campo<input type="search" id="c-procura" autocomplete="off" spellcheck="false"></label></header>
+<div class="vistas" id="c-abas" role="tablist" aria-label="Partes do servidor" hidden></div>
+<div class="faixa" id="c-reinicia" role="status" hidden><p>O servidor está ligado com a configuração de antes. O que você salvou vale quando ele for parado e iniciado de novo.</p></div>
+<div id="ligar"><div class="cx"><div class="lin"><div><p class="sit" id="sit" aria-live="polite"></p><p class="dim" id="sub"></p></div><button id="btServ" class="p">Iniciar servidor</button></div>
 <div class="senha"><label for="senha">Senha para entrar</label><div><input type="text" id="senha" class="oculta" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="senhaAp"><button id="ver" aria-pressed="false">Mostrar</button><button id="semSenha">Remover senha</button></div><p class="ap" id="senhaAp"></p></div></div>
 <div class="faixa erro" id="erroServ" role="alert" hidden><p></p></div>
 <h2>Ligar junto com o servidor</h2><ul class="lista" id="junto"></ul>
-<details id="dReg"><summary>Registro do servidor</summary><pre id="reg"></pre></details></section>
+<details id="dReg"><summary>Registro do servidor</summary><pre id="reg"></pre></details>
+<details id="c-copias" hidden><summary>Cópias da configuração</summary></details></div>
+<div id="c-corpo" role="tabpanel" hidden></div>
+<div id="c-barra" hidden><div class="lin"><p id="c-quantas" aria-live="polite"></p><div class="bts"><button id="c-descarta">Descartar mudanças</button><button class="p" id="c-salva">Salvar configuração</button></div></div><details><summary>Ver o que muda</summary><ul id="c-lista"></ul></details></div></section>
 
 <!--telas-->
 </main></div>
@@ -75,7 +80,7 @@ function pinta(){const s=E.servidor,on=s.estado=='on';
  tx($('#sub'),on?(s.pilotos<0?'Esperando a lista de pilotos.':s.pilotos==1?`1 de ${s.vagas} pilotos.`:`${s.pilotos} de ${s.vagas} pilotos.`)+` Ligado há ${tempo(s.segundos)}.`:s.nome);
  const b=$('#btServ');if(!b.disabled||!ocupado){b.disabled=s.estado=='ini'||s.estado=='parando'||!s.instalado;tx(b,{off:'Iniciar servidor',ini:'Iniciando…',on:'Parar servidor',parando:'Parando…'}[s.estado],on||s.estado=='parando'?'perigo':'p')}
  const er=[s.erro,E.erroItens].filter(Boolean).join(' ');$('#erroServ').hidden=!er;tx($('#erroServ p'),er);
- senha();
+ senha();$('#c-reinicia').hidden=!s.reiniciar;
  tx($('#n-servidor'),{off:'Desligado',ini:'Iniciando',on:'Ligado',parando:'Parando'}[s.estado],on?'on':'');
  for(const k in T){const i=E.itens[k],b=$(`[data-j=${k}]`),j=E.junto[k];tx($('#n-'+k),i.erro?'Parou com erro':i.texto,i.erro||i.texto=='Sem microfone'||i.texto=='Microfone mudo'?'ruim':i.on?'on':'');b.setAttribute('aria-checked',j);tx(b.lastChild,j?'Sim':'Não');const l=$(`[data-liga=${k}]`);if(!l.disabled)tx(l,T[k].l[+i.on],i.on?'':'p');const e=$('#e-'+k);if(e){e.hidden=!i.erro;tx(e.firstChild,i.erro)}}
  for(const k of ['incidentes','resultados']){const n=E.itens[k],e=$('#e-'+k);tx($('#n-'+k),n.erro?'Com erro':n.texto,n.erro?'ruim':'');if(e){e.hidden=!n.erro;tx(e.firstChild,n.erro)}}}
@@ -88,7 +93,7 @@ $('#ver').onclick=()=>{const o=$('#senha').classList.toggle('oculta');tx($('#ver
 $('#semSenha').onclick=()=>{const a=$('#senha').value;$('#senha').value='';senha();$('#senha').focus();aviso('Senha removida.',()=>{if(E.servidor.estado!='off')return aviso('Pare o servidor para mudar a senha.');$('#senha').value=a;senha()})};
 async function leSenha(){senhaLida=(await api('senha')).senha;$('#senha').value=senhaLida;senha()}
 const parar=()=>faz($('#btServ'),'Parando…',()=>api('parar',{}));
-$('#btServ').onclick=()=>{const s=E.servidor;if(s.estado=='on'){if(s.pilotos==0)return parar();$('#dlgTx').textContent=s.pilotos<0?'Quem estiver conectado vai cair.':s.pilotos==1?'1 piloto está conectado e vai cair.':`${s.pilotos} pilotos estão conectados e vão cair.`;$('#dlg').showModal();$('#fica').focus();return}
+$('#btServ').onclick=()=>{const s=E.servidor;if(s.estado=='off'&&Telas.servidor.mudou&&Telas.servidor.mudou())return aviso('Há mudanças na configuração que não foram salvas. Salve ou descarte antes de iniciar.');if(s.estado=='on'){if(s.pilotos==0)return parar();$('#dlgTx').textContent=s.pilotos<0?'Quem estiver conectado vai cair.':s.pilotos==1?'1 piloto está conectado e vai cair.':`${s.pilotos} pilotos estão conectados e vão cair.`;$('#dlg').showModal();$('#fica').focus();return}
  $('#aviso').hidden=true;faz($('#btServ'),'Iniciando…',async()=>{const v=$('#senha').value;await api('ligar',v==senhaLida?{}:{senha:v});senhaLida=v})};
 $('#fica').onclick=()=>$('#dlg').close();$('#para').onclick=()=>{$('#dlg').close();parar()};
 A('[data-liga]').forEach(b=>b.onclick=()=>{const k=b.dataset.liga,on=E.itens[k].on;faz(b,on?'Parando…':'Ligando…',async()=>{await api('item',{item:k,on:!on});if(on&&k!='voz')setTimeout(()=>abre(tela),1500)})});
