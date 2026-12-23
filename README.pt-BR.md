@@ -47,7 +47,7 @@ O campeonato, preenchido pelas corridas do servidor: pontos, corridas, vitórias
 
 ### Expulsar por voz
 
-Os pilotos do lobby e, ao lado de cada um, o que dizer para expulsar. O organizador fica protegido. O botão da direita grava a sua voz para os nomes difíceis.
+Os pilotos do lobby e, ao lado de cada um, o que dizer para expulsar. Quem está na lista de protegidos não pode ser expulso. O botão da direita grava a sua voz para os nomes difíceis.
 
 ![Pilotos no lobby e como falar cada nome](docs/img/voz.png)
 
@@ -77,12 +77,20 @@ Lista das quedas, com o que ainda respondia e o trecho provável da falha. No ex
 4. A saúde do servidor (processador, envio, ping por piloto) visível para quem organiza.
 5. Uma página de resultados para cada servidor, no jogo ou na web: histórico, perfil do piloto e recordes por pista e categoria.
 
+## Antes de começar: o servidor dedicado
+
+O servidor dedicado é um aplicativo separado do jogo. Quem tem só o Automobilista 2 instalado não tem as pastas usadas aqui.
+
+1. Na Steam, abra a **Biblioteca**, troque **Jogos** por **Ferramentas** no filtro da lista, procure **Automobilista 2 - Dedicated Server** e instale. São cerca de 16 MB.
+2. Para abrir a pasta dele, clique com o botão direito no nome e escolha **Gerenciar › Explorar arquivos locais**. O padrão é `C:\Program Files (x86)\Steam\steamapps\common\Automobilista 2 - Dedicated Server`.
+3. Ele vem sem o arquivo de configuração. Copie `config_sample\server_game_controlled.cfg` para a pasta principal e mude o nome para `server.cfg`. Nesse modelo, a pista é escolhida no lobby; em `server_rotate_events.cfg`, é o servidor que escolhe.
+
 ## Download
 
 Em [Releases](https://github.com/GabrielForchesatto/ams2-hub/releases/latest):
 
-- `AMS2Hub-1.2.zip`: pronto para usar, com o modelo de voz. É o recomendado.
-- `AMS2Hub-1.2-exe.zip`: só os programas, as telas deles e os addons, sem o modelo de voz. Funciona tudo, menos expulsar por voz.
+- `AMS2Hub-1.2.1.zip`: pronto para usar, com o modelo de voz. É o recomendado.
+- `AMS2Hub-1.2.1-exe.zip`: só os programas, as telas deles e os addons, sem o modelo de voz. Funciona tudo, menos expulsar por voz.
 - `Source code (zip)`: o projeto inteiro.
 
 Windows 10 ou 11. Os programas não têm assinatura digital, então o SmartScreen pode avisar na primeira vez: **Mais informações › Executar assim mesmo**.
@@ -99,9 +107,9 @@ Se o Windows bloquear o script: `powershell -ExecutionPolicy Bypass -File .\exem
 
 ## Use com o seu servidor
 
-1. Instale o **Automobilista 2 - Dedicated Server** pela Steam (Biblioteca › Ferramentas) e crie o seu `server.cfg`.
+1. Deixe o servidor instalado e com um `server.cfg`, como em [Antes de começar](#antes-de-começar-o-servidor-dedicado).
 2. Abra o `AMS2Hub.exe`. Ele procura o servidor na pasta padrão da Steam; para outra pasta, abra com `--servidor "<pasta>"`.
-3. Para a voz e os incidentes, copie as duas pastas de `lua` para a pasta `lua` do servidor. Depois, em **Servidor › Addons**, ligue os que for usar (o `sms_stats`, dos resultados, já vem com o servidor). A frase da voz fica no `voz\config.ini`, em `ativacao` e `verbos`.
+3. Para a voz e os incidentes, copie as duas pastas de `lua` para a pasta `lua` do servidor. O Hub cria as pastas de saída delas ao ligar o servidor. Depois, em **Servidor › Addons**, ligue os que for usar (o `sms_stats`, dos resultados, já vem com o servidor). A frase da voz fica no `voz\config.ini`, em `ativacao` e `verbos`; inclua o seu nome em `protegidos`, no mesmo arquivo, para não ser expulso por engano.
 
 ## Configuração: salvar e voltar atrás
 

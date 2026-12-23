@@ -47,7 +47,7 @@ The championship, filled in by the races on the server. From left to right: poin
 
 ### Voice kick (Expulsar por voz)
 
-The drivers in the lobby and, next to each one, what to say to kick them. The organiser is protected. The button on the right records your voice for difficult names.
+The drivers in the lobby and, next to each one, what to say to kick them. Whoever is on the protected list cannot be kicked. The button on the right records your voice for difficult names.
 
 ![Drivers in the lobby and how to say each name](docs/img/voz.png)
 
@@ -77,12 +77,20 @@ List of drops, with what was still answering and the likely point of failure. Th
 4. Server health (CPU, upload, ping per driver) visible to the organiser.
 5. A results page for each server, in the game or on the web: history, driver profile and records per track and class.
 
+## Before you start: the dedicated server
+
+The dedicated server is a separate application from the game. With only Automobilista 2 installed, the folders used here do not exist.
+
+1. In Steam, open the **Library**, switch **Games** to **Tools** in the list filter, search for **Automobilista 2 - Dedicated Server** and install it. It takes about 16 MB.
+2. To open its folder, right-click the name and choose **Manage › Browse local files**. The default is `C:\Program Files (x86)\Steam\steamapps\common\Automobilista 2 - Dedicated Server`.
+3. It comes without a configuration file. Copy `config_sample\server_game_controlled.cfg` to the main folder and rename it to `server.cfg`. In that sample the track is chosen in the lobby; in `server_rotate_events.cfg`, the server chooses it.
+
 ## Download
 
 In [Releases](https://github.com/GabrielForchesatto/ams2-hub/releases/latest):
 
-- `AMS2Hub-1.2.zip`: ready to use, with the speech model. Recommended.
-- `AMS2Hub-1.2-exe.zip`: only the programs, their screens and the addons, without the speech model. Everything works except voice kick.
+- `AMS2Hub-1.2.1.zip`: ready to use, with the speech model. Recommended.
+- `AMS2Hub-1.2.1-exe.zip`: only the programs, their screens and the addons, without the speech model. Everything works except voice kick.
 - `Source code (zip)`: the whole project.
 
 Windows 10 or 11. The programs are not signed, so SmartScreen may warn on first run: **More info › Run anyway**.
@@ -99,9 +107,9 @@ If Windows blocks the script: `powershell -ExecutionPolicy Bypass -File .\exempl
 
 ## Use it with your server
 
-1. Install **Automobilista 2 - Dedicated Server** from Steam (Library › Tools) and create your `server.cfg`.
+1. Have the server installed, with a `server.cfg`, as in [Before you start](#before-you-start-the-dedicated-server).
 2. Open `AMS2Hub.exe`. It looks for the server in the default Steam folder; for another folder, start it with `--servidor "<folder>"`.
-3. For voice kick and incidents, copy the two folders in `lua` to the server's `lua` folder. Then, in **Servidor › Addons**, turn on the ones you will use (`sms_stats`, for results, already comes with the server). The voice phrase is in `voz\config.ini`, in `ativacao` and `verbos`.
+3. For voice kick and incidents, copy the two folders in `lua` to the server's `lua` folder. The Hub creates their output folders when it starts the server. Then, in **Servidor › Addons**, turn on the ones you will use (`sms_stats`, for results, already comes with the server). The voice phrase is in `voz\config.ini`, in `ativacao` and `verbos`; add your own name to `protegidos`, in the same file, so that you are not kicked by mistake.
 
 ## Configuration: saving and going back
 

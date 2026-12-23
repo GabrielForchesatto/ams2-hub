@@ -204,7 +204,7 @@ class Hub : ApplicationContext
         return new
         {
             versao = Versao(),
-            servidor = new { estado = dedicado.Estado, erro = dedicado.Erro.Length > 0 ? dedicado.Erro : dedicado.Instalado ? "" : "Não achei o servidor dedicado neste PC.", instalado = dedicado.Instalado, nome = Cfg("name"), segundos = on ? (int)(DateTime.Now - dedicado.Desde).TotalSeconds : 0, pilotos = on ? dedicado.Pilotos() : -1, vagas = Cfg("maxPlayerCount"), reiniciar = on && config.FaltaReiniciar(dedicado.Desde), config = dedicado.Instalado ? File.GetLastWriteTimeUtc(Path.Combine(dedicado.Pasta, "server.cfg")).Ticks.ToString() : "" },
+            servidor = new { estado = dedicado.Estado, erro = dedicado.Erro.Length > 0 ? dedicado.Erro : dedicado.Falta, instalado = dedicado.Instalado, nome = Cfg("name"), segundos = on ? (int)(DateTime.Now - dedicado.Desde).TotalSeconds : 0, pilotos = on ? dedicado.Pilotos() : -1, vagas = Cfg("maxPlayerCount"), reiniciar = on && config.FaltaReiniciar(dedicado.Desde), config = dedicado.Instalado ? File.GetLastWriteTimeUtc(Path.Combine(dedicado.Pasta, "server.cfg")).Ticks.ToString() : "" },
             junto = junto, erroItens = erroItens,
             itens = new { voz = Item("voz"), monitor = Item("monitor"), rede = Item("rede"), incidentes = Item("incidentes"), resultados = Item("resultados") }
         };

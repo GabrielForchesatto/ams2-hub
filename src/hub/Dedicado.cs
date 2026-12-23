@@ -37,6 +37,16 @@ class Dedicado
     string Cfg { get { return Path.Combine(Pasta, "server.cfg"); } }
     string Exe { get { return Path.Combine(Pasta, Nome + ".exe"); } }
     public bool Instalado { get { return File.Exists(Exe) && File.Exists(Cfg); } }
+    /// <summary>O que falta para o servidor poder ligar. Vazio = nada. A instalação da Steam vem sem o server.cfg.</summary>
+    public string Falta
+    {
+        get
+        {
+            if (!File.Exists(Exe)) return "Não achei o servidor dedicado em " + Pasta + ". Ele é um aplicativo separado do jogo: na Steam, abra a Biblioteca, troque Jogos por Ferramentas e instale o Automobilista 2 - Dedicated Server.";
+            if (!File.Exists(Cfg)) return "O servidor dedicado está instalado, mas falta o server.cfg. Copie config_sample\\server_game_controlled.cfg para " + Pasta + " e mude o nome para server.cfg.";
+            return "";
+        }
+    }
 
     Process Acha() { return Process.GetProcessesByName(Nome).FirstOrDefault(); }
 
@@ -73,9 +83,11 @@ class Dedicado
     // ------------------------------------------------------------------ ligar e parar
     public void Liga(string senha)
     {
-        if (!Instalado) throw new Aviso("Não achei o servidor dedicado em " + Pasta + ".");
+        if (!Instalado) throw new Aviso(Falta);
         if (Estado != "off" || Acha() != null) throw new Aviso("O servidor já está ligado.");
         if (senha != null) GravaSenha(senha);
+        // Os addons gravam em lua_output\<nome>, e o servidor não consegue criar essa pasta.
+        foreach (string a in new[] { "voz_expulsar", "sms_incidents" }) if (Directory.Exists(Path.Combine(Pasta, "lua", a))) try { Directory.CreateDirectory(Path.Combine(Pasta, "lua_output", a)); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         Directory.CreateDirectory(registros);
         foreach (FileInfo f in new DirectoryInfo(registros).GetFiles("*.log").OrderByDescending(x => x.Name).Skip(9)) try { f.Delete(); } catch (IOException) { }
         Registro = Path.Combine(registros, DateTime.Now.ToString("yyyy-MM-dd_HHmmss") + ".log");

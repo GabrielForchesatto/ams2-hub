@@ -15,14 +15,14 @@ static class Testes
     static void Ok(string n, bool x) { if (x) bons++; else { ruins++; Console.WriteLine("FALHOU  " + n); } }
     static string Le(string p) { return File.ReadAllText(p, Cfg.L1); }
 
-    /// <summary>Uma pasta de servidor só para um teste.</summary>
+    /// <summary>Uma pasta de servidor só para um teste. Os exemplos vão com o fim de linha do Windows, como o servidor grava: o zip do GitHub traz o do Linux.</summary>
     class Mesa
     {
         public string Pasta, Hub; public Configuracao C; static int n;
         public Mesa(string origem)
         {
             Pasta = Path.Combine(temp, "servidor" + (++n)); Hub = Path.Combine(temp, "hub" + n); Directory.CreateDirectory(Pasta); Directory.CreateDirectory(Hub);
-            foreach (string f in Directory.GetFiles(origem)) { string x = Path.GetFileName(f), e = Path.GetExtension(f); if (e == ".cfg" || e == ".json") File.Copy(f, Path.Combine(Pasta, x == "exemplo.cfg" ? "server.cfg" : x)); }
+            foreach (string f in Directory.GetFiles(origem)) { string x = Path.GetFileName(f), e = Path.GetExtension(f); if (e == ".cfg" || e == ".json") File.WriteAllText(Path.Combine(Pasta, x == "exemplo.cfg" ? "server.cfg" : x), File.ReadAllText(f, Cfg.L1).Replace("\r\n", "\n").Replace("\n", "\r\n"), Cfg.L1); }
             C = new Configuracao(Pasta, Hub, web);
         }
         public string Texto { get { return Le(Path.Combine(Pasta, "server.cfg")); } set { File.WriteAllText(Path.Combine(Pasta, "server.cfg"), value, Cfg.L1); } }
@@ -105,7 +105,7 @@ static class Testes
         m = new Mesa(aqui); m.Texto = "name : \"x"; string e = ""; try { m.C.Tela(); } catch (Aviso x) { e = x.Message; } Ok("arquivo quebrado diz a linha", e.Contains("server.cfg: linha 1"));
         m = new Mesa(aqui); Mapa t = m.Tela(); m.Texto += "\r\n// mexeram por fora"; string a = m.Texto; Ok("mudou por fora: não grava", Txt(m.C.Grava(Js("{\"marca\":\"" + t["marca"] + "\",\"muda\":{\"sleepActive\":20}}"))) == "{\"mudou\":true}" && m.Texto == a);
         m = new Mesa(aqui); t = m.Tela(); m.Texto = m.Texto.Replace("senha-inventada", "outra"); Ok("trocar a senha na aba Ligar não atrapalha", m.Tela()["marca"].Equals(t["marca"]));
-        m = new Mesa(aqui); a = m.Texto; File.SetAttributes(Path.Combine(m.Pasta, "server.cfg"), FileAttributes.ReadOnly); bool f = false; try { m.Salva("{\"sleepActive\":20,\"blackList\":[]}"); } catch (Exception) { f = true; } File.SetAttributes(Path.Combine(m.Pasta, "server.cfg"), FileAttributes.Normal); Ok("se um arquivo não grava, o outro volta", f && m.Texto == a && m.Arq("bloqueados.cfg") == Le(Path.Combine(aqui, "bloqueados.cfg")));
+        m = new Mesa(aqui); a = m.Texto; string bl = m.Arq("bloqueados.cfg"); File.SetAttributes(Path.Combine(m.Pasta, "server.cfg"), FileAttributes.ReadOnly); bool f = false; try { m.Salva("{\"sleepActive\":20,\"blackList\":[]}"); } catch (Exception) { f = true; } File.SetAttributes(Path.Combine(m.Pasta, "server.cfg"), FileAttributes.Normal); Ok("se um arquivo não grava, o outro volta", f && m.Texto == a && m.Arq("bloqueados.cfg") == bl);
     }
 
     static void Copias()
